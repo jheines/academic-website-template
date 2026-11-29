@@ -27,6 +27,16 @@
   margin-top: 0;
 }
 
+/* added by Claude, 2026-11-29 -- Tasks/Tasks_2026-11-29.md Pass #2: the
+   course list is now split into two adjacent .course-list containers
+   (Spring 2016/Fall 2015, always active; #legacy-course-list, Spring 2015
+   on back -- see teaching.html/teaching.js) so each has its own
+   :first-child entry with margin-top reset to 0. Without this, the two
+   lists would butt up against each other with no visible gap at all. */
+#mainbody #legacy-course-list {
+  margin-top: 14px;
+}
+
 #mainbody .course-semester {
   text-align: right;
 }

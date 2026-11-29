@@ -46,6 +46,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       const heading = document.createElement('h2');
       heading.className = 'links-group-title';
       heading.textContent = groupTitle;
+      // added by Claude, 2026-11-29 -- Tasks/Tasks_2026-11-29.md Pass #1:
+      // a slugified id on each group heading, so the quick-nav links.html
+      // added above #links-content (same idea as publications.html's own
+      // top-of-page quick-nav) have something to jump to.
+      heading.id = groupTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
       group.appendChild(heading);
 
       const list = document.createElement('ul');

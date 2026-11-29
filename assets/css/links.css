@@ -57,3 +57,25 @@
 .links-item .links-inactive {
   cursor: default;
 }
+
+/* added by Claude, 2026-11-29 -- Tasks/Tasks_2026-11-29.md Pass #2: the
+   quick-nav bar added in Pass #1 was using the page's plain default link
+   color/weight (global.css's bare `a` rule) instead of matching
+   publications.html's quick-nav -- same color/weight as #mainbody a
+   there. Also gives this paragraph the same bottom margin as a
+   .links-group, so "COMP-4600" (the first group heading right after it)
+   gets the same visual separation every other group heading gets from
+   the one above it. */
+#links-quicknav {
+  margin-bottom: 1.75em;
+}
+
+#links-quicknav a {
+  color: rgb(184, 89, 28);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+#links-quicknav a:hover {
+  text-decoration: underline;
+}

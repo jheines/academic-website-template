@@ -86,6 +86,27 @@
          Pass #2 -- replaces the "More to come here." placeholder. -->
     <section class="section">
       <div class="content-container">
+        <!-- added by Claude, 2026-11-29 -- Tasks/Tasks_2026-11-29.md Pass #1:
+             quick-nav bar, same idea as the one at the top of
+             publications.html -- jumps to the group headings links.js
+             renders into #links-content below (see links.js for the
+             matching id slugs).
+             -- updated by Claude, 2026-11-29 -- Tasks/Tasks_2026-11-29.md
+             Pass #2: added id="links-quicknav" so links.css can give these
+             links the same color/boldface as publications.html's, and give
+             this paragraph the same bottom spacing as a .links-group, so
+             "COMP-4600" (the first real heading below it) gets the same
+             visual separation every other group heading gets from the
+             group above it. -->
+        <p id="links-quicknav">
+          <nobr><a href="#comp-4600">COMP-4600</a></nobr> &nbsp;|&nbsp;
+          <nobr><a href="#frequently-visited-sites">Sites</a></nobr> &nbsp;|&nbsp;
+          <nobr><a href="#gentlemen-songsters">Songsters</a></nobr> &nbsp;|&nbsp;
+          <nobr><a href="#umass-lowell">UML</a></nobr> &nbsp;|&nbsp;
+          <nobr><a href="#mit-class-of-1970">MIT</a></nobr> &nbsp;|&nbsp;
+          <nobr><a href="#email-accounts">Emails</a></nobr> &nbsp;|&nbsp;
+          <nobr><a href="#utilities-and-session-details">Utilities</a></nobr>
+        </p>
         <div id="links-content" class="links-content"></div>
       </div>
     </section>

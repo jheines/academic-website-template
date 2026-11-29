@@ -1,5 +1,9 @@
 <!--
-  File: Teaching.html
+  File: teaching.html
+  renamed by Claude, 2026-11-29 -- Tasks/Tasks_2026-11-29.md Pass #1: was
+  Teaching.html; every other page on this site uses an all-lowercase
+  filename, and Jesse wants that consistent in case this project ever
+  moves to his own (case-sensitive, Linux) server.
   written by Claude Code, at Jesse M. Heines's request, 2026-11-28
   maintained by Jesse M. Heines, jesse@jesseheines.com using Claude Code
   Copyright (c) 2026 by Jesse M. Heines. All rights reserved. May be freely copied or
@@ -82,6 +86,8 @@
   <script src="assets/js/index-preferences.js" defer></script>
   <script src="assets/js/navigation.js" defer></script>
   <script src="assets/js/navigation-content.js" defer></script>
+  <!-- added by Claude, 2026-11-29 -- Tasks/Tasks_2026-11-29.md Pass #2 -->
+  <script src="assets/js/teaching.js" defer></script>
 </head>
 
 <body class="publications-page">
@@ -102,14 +108,22 @@
       <div class="content-container">
         <div id="mainbody">
 
-          <p>Although I am now retired and no longer teaching, below is the complete list
-            of courses I taught throughout my career at UMass Lowell, in reverse chronological
-            order, together with two special teaching engagements elsewhere.</p>
+          <!-- updated by Claude, 2026-11-29 -- Tasks/Tasks_2026-11-29.md Pass #2:
+               replaced with Jesse's own wording; the quick-nav paragraph that
+               followed it (jumping to #courses/#elsewhere) was also removed per
+               Jesse's request, since #elsewhere no longer exists (see below). -->
+          <p>I am now retired and no longer actively teaching regular courses.&nbsp; I am
+            still occasionally making presentations, some of which are available on the
+            <a href="publications.html">Publications and Presentations</a> page.</p>
 
-          <p>
-            <a href="#courses">Course Websites</a> &nbsp;|&nbsp;
-            <a href="#elsewhere">Classes and Mini-Courses Taught Elsewhere</a>
-          </p>
+          <p>The websites for the courses that I taught in my last year at UMass Lowell are
+            still online and are linked below. After I retired, I taught website development
+            to incarcerated individuals at the New Hampshire State Prison for Men for a
+            couple of years. The websites for the last two courses I taught there are also
+            linked below.</p>
+
+          <p>The remainder of this page documents the courses that I taught throughout my
+            career at UMass Lowell.</p>
 
           <h3 id="courses"><br>
             Course Websites &nbsp; &nbsp;
@@ -134,6 +148,21 @@
             <div><a href="https://jesseheines.com/~heines/91.461/91.461-2015-16f/index.html" target="_blank"><strong>91.461 &mdash; GUI Programming I</strong></a></div>
             </div>
           </div>
+          </div>
+
+          <!-- added by Claude, 2026-11-29 -- Tasks/Tasks_2026-11-29.md Pass #2: Jesse
+               asked that every course link from Spring 2015 on back only be active
+               (a real, clickable <a>) when this page is NOT running on jheines.github.io
+               or jesseheines.com -- and that when active, it link host-relative
+               (just "/~heines/...", no domain) rather than to jesseheines.com, so it
+               resolves against whatever host is actually serving the page. Spring 2016
+               and Fall 2015 (above) are exempt -- always active, always pointing at
+               jesseheines.com, same as before. id="legacy-course-list" is what
+               teaching.js (new this pass) looks for to apply that logic; see it for
+               why the html here still hardcodes the full jesseheines.com URLs (same
+               fail-safe-if-JS-fails reasoning used elsewhere on this site, e.g.
+               navigation.js's setPhotographsLinkHref()). -->
+          <div class="course-list" id="legacy-course-list">
           <div class="course-entry">
             <div class="course-semester">Spring 2015</div>
             <div class="course-courses">
@@ -185,7 +214,7 @@
           </div>
           <div class="course-entry">
             <div class="course-semester">Fall 2011</div>
-            <div class="course-courses"><em>Prof. Heines was on sabbatical in the Fall of 2011 and did not teach that semester.</em></div>
+            <div class="course-courses"><em>I was on sabbatical in the Fall of 2011 and did not teach that semester.</em></div>
           </div>
           <div class="course-entry">
             <div class="course-semester">Spring 2011</div>
@@ -340,11 +369,11 @@
           </div>
           <div class="course-entry">
             <div class="course-semester">Spring 2000</div>
-            <div class="course-courses"><em>Prof. Heines was on sabbatical for the Spring 2000 semester and did not teach that semester.</em></div>
+            <div class="course-courses"><em>I was on sabbatical for the Spring 2000 semester and did not teach that semester.</em></div>
           </div>
           <div class="course-entry">
             <div class="course-semester">Fall 1999</div>
-            <div class="course-courses"><em>Prof. Heines was on sabbatical for the Fall 1999 semester and did not teach that semester.</em></div>
+            <div class="course-courses"><em>I was on sabbatical for the Fall 1999 semester and did not teach that semester.</em></div>
           </div>
           <div class="course-entry">
             <div class="course-semester">Spring 1999</div>
@@ -390,6 +419,8 @@
           </div>
           </div>
 
+          <!-- removed by Claude, 2026-11-29 -- Tasks/Tasks_2026-11-29.md Pass #2,
+               per Jesse's request ("These websites are insignificant."):
           <h3 id="elsewhere"><br>
             Classes and Mini-Courses Taught Elsewhere &nbsp; &nbsp;
             <a href="#" id="TopLink2" class="toplink"><i class="bi bi-caret-up-square-fill"></i></a></h3>
@@ -404,6 +435,7 @@
             <div class="course-courses"><div><a href="https://jesseheines.com/~heines/91.461/91.461-2002-03f/461-lecs/mitlecture28.html" target="_blank"><strong>An Introduction to Java&rsquo;s Swing GUI Classes</strong></a> &mdash; <em>guest lecture in MIT course 1.00</em></div></div>
           </div>
           </div>
+          -->
 
         </div>
       </div>
