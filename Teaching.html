@@ -1,0 +1,415 @@
+<!--
+  File: Teaching.html
+  written by Claude Code, at Jesse M. Heines's request, 2026-11-28
+  maintained by Jesse M. Heines, jesse@jesseheines.com using Claude Code
+  Copyright (c) 2026 by Jesse M. Heines. All rights reserved. May be freely copied or
+    excerpted for educational purposes with credit to the author and maintainer.
+
+  Tasks_2026-11-28.md Pass #3: new standalone "Teaching" page, in the same theme
+  (hero + section/content-container + #mainbody styling, reusing publications.css's
+  generic #mainbody/.toplink/.indent/.notop-family rules) as publications.html.
+  Content converted from Jesse's own assets/data/JesseDrafts/Teaching.jsp -- the old
+  production site's jQuery/jsrender-driven course table. That page's dynamic bits
+  (an empty "courses this/next semester" array, and a jesseheines.com-only check that
+  showed just the last 2-3 semesters by default) no longer apply now that Jesse is
+  retired and this is a historical record rather than a live-updating one, so this
+  page just lists every semester's courses directly, with no JS data-rendering layer.
+  All /~heines/... relative paths from the JSP are rewritten to absolute
+  https://jesseheines.com/~heines/... URLs, matching the convention already used for
+  the academic-paper links on publications.html. The "Student Comments on My
+  Teaching" link in the original JSP pointed to SETComments.jsp, which wasn't
+  provided for conversion, so it's omitted here rather than left broken or guessed at.
+
+  updated by Claude, 2026-11-28 -- Tasks/Tasks_2026-11-28.md Pass #4: Jesse shared a
+  screenshot of the original site's actual two-column table layout (semester in its
+  own right-aligned column; each course on its own stacked line within that
+  semester, not joined onto one line) and asked for that layout instead of this
+  page's original single-line "Semester: course1; course2" prose-list rendering.
+  Rebuilt the course list as a CSS grid per entry -- see assets/css/teaching.css.
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Teaching</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,800;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS Files -->
+  <link href="assets/css/global.css" rel="stylesheet">
+  <link href="assets/css/index.css" rel="stylesheet">
+  <link href="assets/css/navigation.css" rel="stylesheet">
+  <!-- reused by Claude, 2026-11-28 -- Tasks/Tasks_2026-11-28.md Pass #3: this page's
+       #mainbody reuses publications.css's generic link color/.toplink/.indent/
+       .notop-family rules as-is; nothing here needed from its ExpandableAbstracts-
+       specific (caret/abstract-collapse) rules, since this page has no abstracts. -->
+  <link href="assets/css/publications.css" rel="stylesheet">
+  <link href="assets/css/teaching.css" rel="stylesheet">
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/typed.js/typed.umd.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Custom JS Files -->
+  <script src="assets/js/global.js" defer></script>
+  <script src="assets/js/index.js" defer></script>
+  <script src="assets/js/index-content.js" defer></script>
+  <script src="assets/js/index-preferences.js" defer></script>
+  <script src="assets/js/navigation.js" defer></script>
+  <script src="assets/js/navigation-content.js" defer></script>
+</head>
+
+<body class="publications-page">
+  <div id="navigation-include"></div>
+  <main class="main">
+
+    <!-- Teaching (secondary) -->
+    <section id="hero-teaching" class="hero secondary">
+      <div class="container">
+        <h1 id="page-title-teaching">Teaching</h1>
+      </div>
+    </section>
+
+    <!-- added by Claude, 2026-11-28 -- Tasks/Tasks_2026-11-28.md Pass #3: content
+         converted from Jesse's assets/data/JesseDrafts/Teaching.jsp (see the file
+         header above for conversion notes). -->
+    <section class="publications section">
+      <div class="content-container">
+        <div id="mainbody">
+
+          <p>Although I am now retired and no longer teaching, below is the complete list
+            of courses I taught throughout my career at UMass Lowell, in reverse chronological
+            order, together with two special teaching engagements elsewhere.</p>
+
+          <p>
+            <a href="#courses">Course Websites</a> &nbsp;|&nbsp;
+            <a href="#elsewhere">Classes and Mini-Courses Taught Elsewhere</a>
+          </p>
+
+          <h3 id="courses"><br>
+            Course Websites &nbsp; &nbsp;
+            <a href="#" id="TopLink1" class="toplink"><i class="bi bi-caret-up-square-fill"></i></a></h3>
+
+          <div class="course-list">
+          <div class="course-entry">
+            <div class="course-semester">Spring 2016</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.212/91.212-2015-16s/index.html" target="_blank"><strong>COMP&nbsp;2120&nbsp;/&nbsp;MUED&nbsp;2120 &mdash; Sound Thinking</strong></a> &mdash; <em>co-taught with</em> <strong>Prof. Gena Greher</strong></div>
+            <div><a href="https://jesseheines.com/~heines/91.462/91.462-2015-16s/index.html" target="_blank"><strong>COMP&nbsp;4620 &mdash; GUI Programming II</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester"></div>
+            <div class="course-courses"><em><strong>Note:</strong>&nbsp; The University&rsquo;s course numbering system changed in the Spring 2016 semester, but courses with the same name were still the same.</em></div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Fall 2015</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.204/91.204-2015-16f/index.html" target="_blank"><strong>91.204 &mdash; Computing IV</strong></a></div>
+            <div><a href="https://jesseheines.com/~heines/91.461/91.461-2015-16f/index.html" target="_blank"><strong>91.461 &mdash; GUI Programming I</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Spring 2015</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.212/91.212-2014-15s/index.html" target="_blank"><strong>73.212&nbsp;/&nbsp;91.212 &mdash; Sound Thinking</strong></a> &mdash; <em>co-taught with</em> <strong>Prof. Dan Walzer</strong></div>
+            <div><a href="https://jesseheines.com/~heines/91.462/91.462-2014-15s/index.html" target="_blank"><strong>91.462 &mdash; GUI Programming II</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Fall 2014</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.204/91.204-2014-15f/index.html" target="_blank"><strong>91.204 &mdash; Computing IV</strong></a></div>
+            <div><a href="https://jesseheines.com/~heines/91.461/91.461-2014-15f/index.html" target="_blank"><strong>91.461 &mdash; GUI Programming I</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Spring 2014</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.212/91.212-2013-14s/index.html" target="_blank"><strong>73.212&nbsp;/&nbsp;91.212 &mdash; Sound Thinking</strong></a> &mdash; <em>co-taught with</em> <strong>Prof. Gena Greher</strong></div>
+            <div><a href="https://jesseheines.com/~heines/91.462/91.462-2013-14s/index.html" target="_blank"><strong>91.462 &mdash; GUI Programming II</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Fall 2013</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.204/91.204-2013-14f/index.html" target="_blank"><strong>91.204 &mdash; Computing IV</strong></a></div>
+            <div><a href="https://jesseheines.com/~heines/91.461/91.461-2013-14f/index.html" target="_blank"><strong>91.461 &mdash; GUI Programming I</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Spring 2013</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.212/91.212-2012-13s/index.html" target="_blank"><strong>73.212&nbsp;/&nbsp;91.212 &mdash; Sound Thinking</strong></a> &mdash; <em>co-taught with</em> <strong>Prof. S. Alex Ruthmann</strong></div>
+            <div><a href="https://jesseheines.com/~heines/91.462/91.462-2012-13s/index.html" target="_blank"><strong>91.462 &mdash; GUI Programming II</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Fall 2012</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.204/91.204-2012-13f/index.html" target="_blank"><strong>91.204 &mdash; Computing IV</strong></a></div>
+            <div><a href="https://jesseheines.com/~heines/91.461/91.461-2012-13f/index.html" target="_blank"><strong>91.461 &mdash; GUI Programming I</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Spring 2012</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.212/91.212-2011-12s/index.html" target="_blank"><strong>73.212&nbsp;/&nbsp;91.212 &mdash; Sound Thinking</strong></a> &mdash; <em>co-taught with</em> <strong>Prof. Gena R. Greher</strong></div>
+            <div><a href="https://jesseheines.com/~heines/91.204/91.204-2011-12s/index.html" target="_blank"><strong>91.204 &mdash; Computing IV</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Fall 2011</div>
+            <div class="course-courses"><em>Prof. Heines was on sabbatical in the Fall of 2011 and did not teach that semester.</em></div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Spring 2011</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.212/91.212-2010-11s/index.html" target="_blank"><strong>73.212&nbsp;/&nbsp;91.212 &mdash; Sound Thinking</strong></a> &mdash; <em>co-taught with</em> <strong>Prof. Gena R. Greher</strong></div>
+            <div><a href="https://jesseheines.com/~heines/91.462/91.462-2010-11s/index.html" target="_blank"><strong>91.462 &mdash; GUI Programming II</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Fall 2010</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.461/91.461-2010-11f/index.html" target="_blank"><strong>91.461 &mdash; GUI Programming I</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Spring 2010</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.212/91.212-2009-10s/index.html" target="_blank"><strong>73.212&nbsp;/&nbsp;91.212 &mdash; Sound Thinking</strong></a> &mdash; <em>co-taught with</em> <strong>Prof. S. Alex Ruthmann</strong></div>
+            <div><a href="https://jesseheines.com/~heines/91.201/91.201-2009-10s/index.html" target="_blank"><strong>91.201 &mdash; Computing III</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Fall 2009</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.513/91.513-2009-10f/index.html" target="_blank"><strong>91.513 &mdash; Internet &amp; Web Systems I</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Spring 2009</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.212/91.212-2008-09s/index.html" target="_blank"><strong>73.212&nbsp;/&nbsp;91.212 &mdash; Sound Thinking</strong></a> &mdash; <em>co-taught with</em> <strong>Prof. Gena R. Greher</strong></div>
+            <div><a href="https://jesseheines.com/~heines/91.462/91.462-2008-09s/index.html" target="_blank"><strong>91.462 &mdash; GUI Programming II</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Fall 2008</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.461/91.461-2008-09f/index.html" target="_blank"><strong>91.461 &mdash; GUI Programming I</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Spring 2008</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.462/91.462-2007-08s/index.html" target="_blank"><strong>91.462 &mdash; GUI Programming II</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Fall 2007</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.461/91.461-2007-08f/index.html" target="_blank"><strong>91.461 &mdash; GUI Programming I</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Spring 2007</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.461/91.461-2006-07s/index.html" target="_blank"><strong>91.461 &mdash; GUI Programming I</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Fall 2006</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.201/91.201-2006-07f/index.html" target="_blank"><strong>91.201 &mdash; Computing III</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Spring 2006</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.462/91.462-2005-06s/index.html" target="_blank"><strong>91.462 &mdash; GUI Programming II</strong></a></div>
+            <div><a href="https://jesseheines.com/~heines/91.514/91.514-2005-06s/index.html" target="_blank"><strong>91.514 &mdash; Internet &amp; Web Systems II</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Fall 2005</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.461/91.461-2005-06f/index.html" target="_blank"><strong>91.461 &mdash; GUI Programming I</strong></a></div>
+            <div><a href="https://jesseheines.com/~heines/91.513/91.513-2005-06f/index.html" target="_blank"><strong>91.513 &mdash; Internet &amp; Web Systems I</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Spring 2005</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.462/91.462-2004-05s/index.html" target="_blank"><strong>91.462 &mdash; GUI Programming II</strong></a></div>
+            <div><a href="https://jesseheines.com/~heines/91.514/91.514-2004-05s/index.html" target="_blank"><strong>91.514 &mdash; Internet &amp; Web Systems II</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Fall 2004</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.461/91.461-2004-05f/index.html" target="_blank"><strong>91.461 &mdash; GUI Programming I</strong></a></div>
+            <div><a href="https://jesseheines.com/~heines/91.513/91.513-2004-05f/index.html" target="_blank"><strong>91.513 &mdash; Internet &amp; Web Systems I</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Spring 2004</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.201/91.201-2003-04s/index.html" target="_blank"><strong>91.201 &mdash; Computing III</strong></a></div>
+            <div><a href="https://jesseheines.com/~heines/91.462/91.462-2003-04s/index.html" target="_blank"><strong>91.462 &mdash; GUI Programming II</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Fall 2003</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.461/91.461-2003-04f/index.html" target="_blank"><strong>91.461 &mdash; GUI Programming I</strong></a></div>
+            <div><a href="https://jesseheines.com/~heines/91.513/91.513-2003-04f/index.html" target="_blank"><strong>91.513 &mdash; Internet &amp; Web Systems I</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester"></div>
+            <div class="course-courses"><em><strong>Note:</strong>&nbsp; In the Fall 2003 semester, the course numbers for GUI Programming I and II were changed to 91.461 and 91.462, respectively, to reflect their 400-level content and their sequential relationship.&nbsp; They were previously numbered 91.353 and 91.461, respectively.&nbsp; Thus, what was 91.353 is now 91.461, and what was 91.461 is now 91.462.</em></div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Spring 2003</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.201/91.201-2002-03s/index.html" target="_blank"><strong>91.201 &mdash; Computing III</strong></a></div>
+            <div><a href="https://jesseheines.com/~heines/91.513/91.513-2002-03s/index.html" target="_blank"><strong>91.513 &mdash; Internet &amp; Web Systems I</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Fall 2002</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.461/91.461-2002-03f/index.html" target="_blank"><strong>91.461 &mdash; GUI Programming II</strong></a></div>
+            <div><a href="https://jesseheines.com/~heines/91.513/91.513-2002-03f/index.html" target="_blank"><strong>91.513 &mdash; Internet &amp; Web Systems I</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Spring 2002</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.353/91.353-2001-02s/teaching-frames.htm" target="_blank"><strong>91.353 &mdash; GUI Programming I</strong></a></div>
+            <div><a href="https://jesseheines.com/~heines/91.513/91.513-2001-02s/teaching-frames.htm" target="_blank"><strong>91.513 &mdash; Internet &amp; Web Systems I</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Fall 2001</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.201/91.201-2001-02f/teaching-frames.htm" target="_blank"><strong>91.201 &mdash; Computing III</strong></a></div>
+            <div><a href="https://jesseheines.com/~heines/91.513/91.513-2001-02f/teaching-frames.htm" target="_blank"><strong>91.513 &mdash; Internet &amp; Web Systems I</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Spring 2001</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.461/91.461-2000-01s/teaching-frames.htm" target="_blank"><strong>91.461 &mdash; GUI Programming II</strong></a></div>
+            <div><a href="https://jesseheines.com/~heines/91.513/91.513-2000-01s/teaching-frames.htm" target="_blank"><strong>91.513 &mdash; Internet &amp; Web Systems I</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Fall 2000</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.201/91.201-2000-01f/teaching-frames.htm" target="_blank"><strong>91.201 &mdash; Computing III</strong></a></div>
+            <div><a href="https://jesseheines.com/~heines/91.353/91.353-2000-01f/teaching-frames.htm" target="_blank"><strong>91.353 &mdash; GUI Programming I</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Spring 2000</div>
+            <div class="course-courses"><em>Prof. Heines was on sabbatical for the Spring 2000 semester and did not teach that semester.</em></div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Fall 1999</div>
+            <div class="course-courses"><em>Prof. Heines was on sabbatical for the Fall 1999 semester and did not teach that semester.</em></div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Spring 1999</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.101/91.101-1998-99s/teaching-frames.htm" target="_blank"><strong>91.101 &mdash; Computing I</strong></a></div>
+            <div><a href="https://jesseheines.com/~heines/91.461/91.461-1998-99s/teaching-frames.htm" target="_blank"><strong>91.461 &mdash; GUI Programming II</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Fall 1998</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.101/91.101-1998-99f/teaching-frames.htm" target="_blank"><strong>91.101 &mdash; Computing I</strong></a></div>
+            <div><a href="https://jesseheines.com/~heines/91.353/91.353-1998-99f/teaching-frames.htm" target="_blank"><strong>91.353 &mdash; GUI Programming I</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Spring 1998</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.308/91.308-1997-98s/teaching-frames.htm" target="_blank"><strong>91.308 &mdash; Intro to Operating Systems</strong></a></div>
+            <div><a href="https://jesseheines.com/~heines/91.461/91.461-1997-98s/teaching-frames.htm" target="_blank"><strong>91.461 &mdash; GUI Programming II</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Fall 1997</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.201/91.201-1997-98f/teaching-frames.htm" target="_blank"><strong>91.201 &mdash; Computing III</strong></a></div>
+            <div><a href="https://jesseheines.com/~heines/91.353/91.353-1997-98f/teaching-frames.htm" target="_blank"><strong>91.353 &mdash; GUI Programming I</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Spring 1997</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.308/91.308-1996-97s/teaching-frames.htm" target="_blank"><strong>91.308 &mdash; Intro to Operating Systems</strong></a></div>
+            <div><a href="https://jesseheines.com/~heines/91.461/91.461-1996-97s/teaching-frames.htm" target="_blank"><strong>91.461 &mdash; GUI Programming II</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Fall 1996</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/~heines/91.201/91.201-1996-97f/teaching-frames.htm" target="_blank"><strong>91.201 &mdash; Computing III</strong></a></div>
+            <div><a href="https://jesseheines.com/~heines/91.353/91.353-1996-97f/teaching-frames.htm" target="_blank"><strong>91.353 &mdash; GUI Programming I</strong></a></div>
+            </div>
+          </div>
+          </div>
+
+          <h3 id="elsewhere"><br>
+            Classes and Mini-Courses Taught Elsewhere &nbsp; &nbsp;
+            <a href="#" id="TopLink2" class="toplink"><i class="bi bi-caret-up-square-fill"></i></a></h3>
+
+          <div class="course-list">
+          <div class="course-entry">
+            <div class="course-semester">Winter 2011</div>
+            <div class="course-courses"><div><a href="https://jesseheines.com/~heines/klu/" target="_blank"><strong>Programming the World Wide Web</strong></a> &mdash; <em>taught at K.L. University, Vijayawada, Andhra Pradesh, India</em></div></div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">Fall 1999</div>
+            <div class="course-courses"><div><a href="https://jesseheines.com/~heines/91.461/91.461-2002-03f/461-lecs/mitlecture28.html" target="_blank"><strong>An Introduction to Java&rsquo;s Swing GUI Classes</strong></a> &mdash; <em>guest lecture in MIT course 1.00</em></div></div>
+          </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+
+</html>
