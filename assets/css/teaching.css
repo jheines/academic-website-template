@@ -14,6 +14,19 @@
    Rebuilt as a CSS grid per entry: a fixed-width right-aligned semester
    column + a fluid column for that semester's stacked course line(s). */
 
+/* added by Claude, 2026-11-29 -- Tasks/Tasks_2026-11-29.md Pass #3: same
+   paragraph rhythm as #jmh-about-me's paragraphs on index.html, per Jesse's
+   request ("space between these introductory paragraphs like there is in
+   the About Me section"). */
+#teaching-intro p {
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+
+#teaching-intro p:first-child {
+  margin-top: 0;
+}
+
 /* Each semester (or note) is its own grid row: a fixed right-aligned
    "semester" column, and a fluid column for its course line(s). */
 #mainbody .course-entry {

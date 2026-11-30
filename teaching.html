@@ -108,26 +108,50 @@
       <div class="content-container">
         <div id="mainbody">
 
-          <!-- updated by Claude, 2026-11-29 -- Tasks/Tasks_2026-11-29.md Pass #2:
-               replaced with Jesse's own wording; the quick-nav paragraph that
-               followed it (jumping to #courses/#elsewhere) was also removed per
-               Jesse's request, since #elsewhere no longer exists (see below). -->
+          <!-- updated by Claude, 2026-11-29 -- Tasks/Tasks_2026-11-29.md Pass #3:
+               Jesse reworked the intro again -- a new biography paragraph added
+               first, the old first paragraph below (the one with the link to
+               publications.html) removed, the old second paragraph kept as-is, and
+               the old third paragraph (also below) removed. Wrapped in
+               #teaching-intro so teaching.css can give these paragraphs the same
+               margin-top:10px/margin-bottom:0 (first-child reset to 0) rhythm as
+               #jmh-about-me's paragraphs on index.html, per Jesse's request.
           <p>I am now retired and no longer actively teaching regular courses.&nbsp; I am
             still occasionally making presentations, some of which are available on the
             <a href="publications.html">Publications and Presentations</a> page.</p>
+          -->
+          <div id="teaching-intro">
+          <p>I began my teaching career straight out of college in 1970 when I was hired
+            to teach 6th, 7th, and 8th grade science and math at the Anglo-American School
+            in Moscow, Russia. In 1972, I returned to graduate school at the University of
+            Maine and earned an M.S. in Science Education. In 1974, I was hired as a course
+            developer in the Educational Services Dept. of Digital Equipment Corporation.
+            While at Digital, I earned an Ed.D. in Educational Media &amp; Technology from
+            Boston University. After 10 years at Digital, I joined the Computer Science
+            Dept. at UMass Lowell in 1985 and taught there until I retired in 2016.</p>
 
           <p>The websites for the courses that I taught in my last year at UMass Lowell are
             still online and are linked below. After I retired, I taught website development
             to incarcerated individuals at the New Hampshire State Prison for Men for a
             couple of years. The websites for the last two courses I taught there are also
             linked below.</p>
-
+          <!--
           <p>The remainder of this page documents the courses that I taught throughout my
             career at UMass Lowell.</p>
+          -->
+          </div>
 
+          <!-- updated by Claude, 2026-11-29 -- Tasks/Tasks_2026-11-29.md Pass #3:
+               text "Course Websites" -> "UMass Lowell Course Websites"; the Top
+               link removed -- this is the first section on the page (same
+               reasoning as the Post-Retirement heading fix on publications.html
+               in Pass #1 today).
           <h3 id="courses"><br>
             Course Websites &nbsp; &nbsp;
             <a href="#" id="TopLink1" class="toplink"><i class="bi bi-caret-up-square-fill"></i></a></h3>
+          -->
+          <h3 id="courses"><br>
+            UMass Lowell Course Websites</h3>
 
           <div class="course-list">
           <div class="course-entry">
@@ -158,10 +182,14 @@
                resolves against whatever host is actually serving the page. Spring 2016
                and Fall 2015 (above) are exempt -- always active, always pointing at
                jesseheines.com, same as before. id="legacy-course-list" is what
-               teaching.js (new this pass) looks for to apply that logic; see it for
-               why the html here still hardcodes the full jesseheines.com URLs (same
-               fail-safe-if-JS-fails reasoning used elsewhere on this site, e.g.
-               navigation.js's setPhotographsLinkHref()). -->
+               teaching.js looks for to apply that logic; see it for why the html here
+               still hardcodes the full jesseheines.com URLs (same fail-safe-if-JS-
+               fails reasoning used elsewhere on this site, e.g. navigation.js's
+               setPhotographsLinkHref()).
+               -- updated by Claude, 2026-11-29 -- Tasks/Tasks_2026-11-29.md Pass #3:
+               Jesse decided to suppress this entire block's DISPLAY on
+               jheines.github.io/jesseheines.com, not just deactivate its links
+               (teaching.js now hides #legacy-course-list outright there instead). -->
           <div class="course-list" id="legacy-course-list">
           <div class="course-entry">
             <div class="course-semester">Spring 2015</div>
@@ -415,6 +443,33 @@
             <div class="course-courses">
             <div><a href="https://jesseheines.com/~heines/91.201/91.201-1996-97f/teaching-frames.htm" target="_blank"><strong>91.201 &mdash; Computing III</strong></a></div>
             <div><a href="https://jesseheines.com/~heines/91.353/91.353-1996-97f/teaching-frames.htm" target="_blank"><strong>91.353 &mdash; GUI Programming I</strong></a></div>
+            </div>
+          </div>
+          </div>
+
+          <!-- added by Claude, 2026-11-29 -- Tasks/Tasks_2026-11-29.md Pass #3: new
+               section for the two courses Jesse taught after retiring, at the NH
+               State Prison for Men. These are current/recent (2023), so -- unlike
+               the UMass Lowell list above -- they're NOT part of #legacy-course-list
+               and aren't touched by teaching.js: always active, always pointing at
+               jesseheines.com, same as Spring 2016/Fall 2015 above. A Top link is
+               kept here (unlike the heading above) since this isn't the page's
+               first section. -->
+          <h3 id="prison"><br>
+            New Hampshire State Prison for Men Course Websites &nbsp; &nbsp;
+            <a href="#" id="TopLink2" class="toplink"><i class="bi bi-caret-up-square-fill"></i></a></h3>
+
+          <div class="course-list">
+          <div class="course-entry">
+            <div class="course-semester">April 2023</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/cssdweb.edu/CourseDescriptionPanel_2023-04.php?tab=1" target="_blank"><strong>Website Development I</strong></a></div>
+            </div>
+          </div>
+          <div class="course-entry">
+            <div class="course-semester">October 2023</div>
+            <div class="course-courses">
+            <div><a href="https://jesseheines.com/cssdweb.edu/CourseDescriptionPanel_2023-10.php" target="_blank"><strong>Website Development II</strong></a></div>
             </div>
           </div>
           </div>
