@@ -3,7 +3,7 @@
   "comment" : {
     "file" : "JesseLinks.json",
     "updated 1" : "2026-11-18 22:08 updated by JMH",
-    "updated 2" : "2026-11-30 09:33 updated by JMH",
+    "updated 2" : "2026-11-30 12:49 updated by JMH",
 
     "key at level 1" : "group title to display",
     "key at level 2" : "menu item text to display",
@@ -42,7 +42,7 @@
 
 
   "CONVENIENCE" : {
-    "Urology Data Plot - Local" : {
+    "Data Plot" : {
       "level" : 1,
       "url" : "/~heines/urology/",
       "hidden" : false
