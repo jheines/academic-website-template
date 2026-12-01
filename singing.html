@@ -1,0 +1,248 @@
+<!--
+  File: singing.html
+  written by Claude Code, at Jesse M. Heines's request, 2026-12-01
+  maintained by Jesse M. Heines, jesse@jesseheines.com using Claude Code
+  Copyright (c) 2026 by Jesse M. Heines. All rights reserved. May be freely copied or
+    excerpted for educational purposes with credit to the author and maintainer.
+
+  Tasks_2026-12-01.md Pass #1: new standalone "Singing" page, structured like
+  teaching.html (same hero + section/content-container + #mainbody styling, reusing
+  publications.css's generic #mainbody/.indent rules). Content integrated from
+  Jesse's own mockup at assets/data/JesseDrafts/singing.html, which he wrote at a
+  path 3 levels deep (so its own asset links were "../../../assets/..." and its
+  image srcs used Windows backslashes) -- rewritten here to the real top-level
+  paths this page actually lives at, and given the same full <head> boilerplate
+  (meta tags, vendor/custom JS files, fonts) every other page on this site has,
+  which the mockup -- being a mockup, not a full page -- didn't include.
+
+  The mockup's inline <style> block became assets/css/singing.css: its bare `p`
+  margin-top rule is now scoped to `#mainbody p` instead (so it doesn't leak out
+  to the nav sidebar/footer, which also have <p> tags), and its `.section {
+  overflow: scroll }` override -- there to stop the two side-by-side photo rows
+  from clipping at narrower widths -- was dropped in favor of letting those rows
+  wrap (flex-wrap) onto their own lines instead, which avoids needing to touch
+  `.section`'s overflow at all (that's a sitewide rule; overriding it here would
+  have affected every section on every page, not just this one).
+
+  The mockup's inline <script> (computing the Fireside Quartet's years-together
+  count via document.writeln at the exact point in the text where the number
+  belongs) became assets/js/singing.js instead: a <span id="fireside-years">
+  placeholder filled in by a normal deferred DOMContentLoaded script, matching
+  how every other dynamic bit of text on this site is written (no document.write
+  anywhere else in this project).
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Singing</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,800;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS Files -->
+  <link href="assets/css/global.css" rel="stylesheet">
+  <link href="assets/css/index.css" rel="stylesheet">
+  <link href="assets/css/navigation.css" rel="stylesheet">
+  <!-- this page's #mainbody reuses publications.css's generic link color/.indent
+       rules as-is, same as teaching.html does. -->
+  <link href="assets/css/publications.css" rel="stylesheet">
+  <link href="assets/css/singing.css" rel="stylesheet">
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/typed.js/typed.umd.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Custom JS Files -->
+  <script src="assets/js/global.js" defer></script>
+  <script src="assets/js/index.js" defer></script>
+  <script src="assets/js/index-content.js" defer></script>
+  <script src="assets/js/index-preferences.js" defer></script>
+  <script src="assets/js/navigation.js" defer></script>
+  <script src="assets/js/navigation-content.js" defer></script>
+  <script src="assets/js/singing.js" defer></script>
+</head>
+
+<body class="publications-page">
+  <div id="navigation-include"></div>
+  <main class="main">
+
+    <!-- Singing (secondary) -->
+    <section id="hero-singing" class="hero secondary">
+      <div class="container">
+        <h1 id="page-title-singing">Singing</h1>
+      </div>
+    </section>
+
+    <section class="publications section">
+      <div class="content-container">
+        <div id="mainbody">
+
+          <h3 id="beginnings">Beginnings</h3>
+
+          <!-- added by Claude, 2026-12-01 -- Tasks/Tasks_2026-12-01.md Pass #2:
+               id="amahl-poster" and the #beginnings-text wrapper below exist so
+               singing.js can move this image to after the text on narrow
+               screens (where floating it beside all 3 paragraphs was causing
+               bad line breaks, per Jesse) -- see singing.js and singing.css's
+               @media (max-width: 750px) block. A floated element only wraps
+               content that comes AFTER it in the DOM, so getting "image
+               floated beside paragraph 1" on wide screens and "image below
+               paragraph 3" on narrow screens genuinely needs the image to
+               move in the DOM, not just restyle in place; pure CSS (:order,
+               grid-area, etc.) can't do both at once here. -->
+          <img id="amahl-poster" src="assets/img/IHM_Amahl_2009_Flyer_529x768.jpg"
+               alt="Jesse Heines as King Caspar, 2009 Amahl and the Night Visitors poster"
+               class="round-corners-with-drop-shadow float-right-img">
+          <div id="beginnings-text">
+          <p>I began singing immediately after 9/11. For those too young to
+            remember that event by that reference, I&rsquo;m referring to the
+            <a href="https://en.wikipedia.org/wiki/September_11_attacks" target="_blank">
+            coordinated suicide attacks on September 11th, 2001</a>, when four planes were
+            hijacked by terrorists and intentionally crashed, killing everyone on board
+            and many more on the ground. Two of the planes crashed into the Twin Towers of
+            the World Trade Center in New York City.</p>
+          <p>Aboard the first of those planes was
+            <a href="https://en.wikipedia.org/wiki/Charles_Edward_Jones" target="_blank">
+            Chuck Jones</a>, an Air Force colonel and fellow scuba diver whom I met on a
+            scuba diving vacation. Chuck was a couple of years younger than I. He was
+            trained as an astronaut and we had quickly become fast friends. His sudden
+            loss so shook me that I immediately decided that I should start doing the
+            things that I had always wanted to do in my life while I still could. One of
+            those things was singing.</p>
+          <p>I signed up for singing classes at Indian Hill Music in Groton, MA (now the
+            <a href="https://grotonhill.org/" target="_blank">Groton Hill Music
+            Center</a>). I found the classes and instructors to be great fun, especially
+            when I got to sing with others. The highlight of my time at Indian Hill was
+            singing the role of King Caspar in
+            <a href="https://en.wikipedia.org/wiki/Amahl_and_the_Night_Visitors"
+               target="_blank"><em>Amahl and the Night Visitors</em></a>. I
+            fondly remember
+            <a href="https://www.youtube.com/watch?v=Cm1Apj92hu0"
+               target="_blank">watching</a> the debut of this magnificent operetta by
+            <a href="https://en.wikipedia.org/wiki/Gian_Carlo_Menotti"
+               target="_blank">Gian Carlo Menotti</a> with my family on our
+            black-and-white television back in the early 1950s, never imagining that I
+            would actually get to perform in it in the 2000s. (And yes, that&rsquo;s me
+            in my King Caspar costume in the poster for the 2009 production.)</p>
+          </div>
+
+          <!-- kept commented out, same as Jesse's own mockup -- see
+               assets/data/JesseDrafts/singing.html
+          <h3 class="mt-4">
+            Barbershop Chorus</h3> -->
+
+          <!-- added by Claude, 2026-12-01 -- Tasks/Tasks_2026-12-01.md Pass #2:
+               #songsters-section/#fireside-section wrappers so Jesse's
+               requested extra vertical gaps (1rem above Gentlemen Songsters,
+               2rem above Fireside Quartet) are real, predictable margins on a
+               block container, not something riding on a floated image's own
+               incidental margin. -->
+          <div id="songsters-section" class="singing-section">
+          <!-- Gentlemen Songsters -->
+          <a href="https://gentlemensongsters.org" target="_blank">
+            <img src="assets/img/GS_logo_3e_drop4x7_635x337.jpg"
+                 alt="Gentlemen Songsters Barbershop Chorus logo"
+                 class="float-left-img">
+          </a>
+          <p class="singing-first-para">In 2006 I discovered the Lowell Chapter of the Barbershop Harmony Society,
+            better known as the
+            <a href="https://gentlemensongsters.org" target="_blank">Gentlemen Songsters
+               Barbershop Chorus</a>. I joined that chorus and have been singing in the
+            barbershop style ever since.</p>
+          <p>I have had many wonderful experiences singing with the chorus, but most
+            importantly I have made a lot of wonderful friends there. The chorus is really
+            a tremendous group of guys who faithfully attend rehearsals each Tuesday
+            evening and give generously of their time to entertain audiences at senior
+            living facilities and other venues.</p>
+          <div class="img-gallery-row">
+            <img src="assets/img/GentlemenSongsters-0234_1802x1200_2026-05-27.jpg"
+                 alt="Gentlemen Songsters Barbershop Chorus performing"
+                 class="round-corners-with-drop-shadow">
+            <img src="assets/img/GentlemenSongsters_CamelliaGardensMaynard_1_12-13-2022_v2.jpg"
+                 alt="Gentlemen Songsters Barbershop Chorus at Camellia Gardens, Maynard"
+                 class="round-corners-with-drop-shadow">
+          </div>
+          </div>
+
+          <div id="fireside-section" class="singing-section">
+          <!-- Fireside Quartet -->
+          <a href="https://firesidequartet.net" target="_blank">
+            <img src="assets/img/FiresideQuartet_logo_331x200_transparent_v2.png"
+                 alt="Fireside Quartet logo"
+                 class="float-left-img fireside-logo">
+          </a>
+          <p class="singing-first-para">In 2013 my barbershop singing experience changed exponentially
+            when my Computer Science Dept. hired David Adams, whom I had met at a Computer
+            Science Education conference and who is a terrific barbershop lead singer. I
+            called my friend Daniel Schwartz, a District Champion barbershop bass, and
+            Daniel called his friend Manoj Padki, a barbershop arranger and conductor who
+            sings baritone. We four got together and immediately enjoyed blending our
+            voices and singing together.</p>
+          <p>Thus began a long collaboration and friendship that continues to this day. All
+            four of us love to share our joy of performing with audiences. We have done so
+            at numerous senior living facilities, birthday parties, school and university
+            functions, and wherever else we have been invited to perform, including as
+            featured performers with the
+            <a href="https://www.wellesleysymphony.org/" target="_blank">
+            Wellesley Symphony Orchestra</a>. It&rsquo;s been a helluva fun ride.</p>
+          <p>We also love to compete in barbershop and other a cappella contests. We were
+            thrilled to win the Boston Regional Harmony Sweepstakes A Cappella Festival in
+            2017, where we also won the Audience Favorite award and our lead David Adams
+            also won the Best Male Soloist award. That got us a trip to California to
+            compete in the Harmony Sweepstakes National Finals. We didn&rsquo;t win that
+            contest, but we had a blast traveling together, singing in the airports, on the
+            planes, and in the restaurants.</p>
+          <p>In 2017 we also took time to cut a CD, which we entitled <em>From the
+            Hearth</em> to reflect our quartet name and the warmth we feel toward one
+            another. You can listen to the
+            <a href="https://www.youtube.com/watch?v=QnmSwLS8nyU&list=OLAK5uy_kz7IScVRX2Mnu7ARTItyEJGdzTzI0GxAM"
+               target="_blank">entire CD on YouTube</a>.</p>
+          <p>We&rsquo;ve now been singing together for
+            <span id="fireside-years"></span>
+            years and we have no intention of stopping anytime soon! Please see
+            <a href="https://firesidequartet.net" target="_blank">
+              firesidequartet.net</a> for more information, photographs, and videos of us
+            enjoying our hobby.</p>
+          <div class="img-gallery-row">
+            <img src="assets/img/FiresideQuartet_2014_650x500.jpg"
+                 alt="Fireside Quartet, 2014"
+                 class="round-corners-with-drop-shadow">
+            <img src="assets/img/FiresideQuartet_2015_600x400.jpg"
+                 alt="Fireside Quartet, 2015"
+                 class="round-corners-with-drop-shadow">
+          </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+
+</html>

@@ -15,3 +15,7 @@
 # Jesse's local Bootstrap-breakpoint testing utility (assets/ThruTheYears/CLAUDE.md,
 # Round 7: "we will not include it when we do git commits")
 /assets/Bootstrap-Breakpoint-Badge.html
+
+# Corel PaintShop Pro recreates this backup folder whenever Jesse edits a
+# picture in assets/img/ -- added Tasks/Tasks_2026-12-01.md Pass #2
+/assets/img/Corel Auto-Preserve/
