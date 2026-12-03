@@ -81,6 +81,19 @@
   flex: 0 1 400px;
   max-width: 400px;
   height: auto;
+  /* fixed by Claude, 2026-12-03 -- Tasks/Tasks_2026-12-03.md Pass #2: flex
+     items default to `min-width: auto`, which for a replaced element like an
+     img resolves to roughly the smaller of its intrinsic width and its
+     flex-basis (400px here) -- NOT down to the viewport. That floor is what
+     kept blocking flex-shrink from actually shrinking the image on an
+     iPhone-width screen: the image was rendering at ~400px regardless and
+     quietly overflowing past the edge of the viewport by a few pixels, which
+     looked identical to "exactly the width of the phone screen" and is also
+     why the 3vw margin added below appeared to do nothing -- the overflow
+     was eating the margin instead of the image shrinking to make room for
+     it. `min-width: 0` removes that floor so flex-shrink can take the image
+     all the way down to the container's actual available width. */
+  min-width: 0;
 }
 
 /* added by Claude, 2026-12-01 -- Tasks/Tasks_2026-12-01.md Pass #2: extra
@@ -155,5 +168,15 @@
 
   #mainbody .float-left-img {
     width: 50vw;
+  }
+
+  /* added by Claude, 2026-12-03 -- Tasks/Tasks_2026-12-03.md Pass #1: on an
+     iPhone-width screen, .img-gallery-row's images wrap one-per-row and
+     stretch to fill the full screen width -- Jesse asked for them a bit
+     smaller, via 3vw margins on each side rather than shrinking max-width
+     (which would leave a bigger, uneven gap when two images still happen to
+     fit side by side on a slightly wider phone). */
+  #mainbody .img-gallery-row img {
+    margin: 0 3vw;
   }
 }
