@@ -3,6 +3,7 @@
    singing.html, integrated from Jesse's mockup at
    assets/data/JesseDrafts/singing.html (see singing.html's own header comment
    for the full integration notes). */
+/* updated manually by JMH on December 3, 2026 at 2:10 PM */
 
 /* was a bare `p { margin-top: 10px; }` in Jesse's mockup -- scoped to #mainbody
    here so it doesn't also apply to <p> tags in the nav sidebar/footer. */
@@ -176,7 +177,11 @@
      smaller, via 3vw margins on each side rather than shrinking max-width
      (which would leave a bigger, uneven gap when two images still happen to
      fit side by side on a slightly wider phone). */
+  /* commented out by JMH, 2026-12-03 -- with the fix that Claude implemented,
+     adding min-width: 0; to #mainbody .img-gallery-row img to allow the 
+     following rule to take effect, there is no longer a need for this rule.
+     The pictures now size to the regular margins and all is well. */
   #mainbody .img-gallery-row img {
-    margin: 0 3vw;
+    /* margin: 0 3vw; */
   }
 }
