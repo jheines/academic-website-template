@@ -2,8 +2,9 @@
 
   "comment" : {
     "file" : "JesseLinks.json",
-    "updated 1" : "2026-11-18 22:08 updated by JMH",
-    "updated 2" : "2026-11-30 12:49 updated by JMH",
+    "updated 2026-11-18" : "original",
+    "updated 2026-11-30" : "enabled Convenience links",
+    "updated 2026-12-04" : "added to the Songsters items",
 
     "key at level 1" : "group title to display",
     "key at level 2" : "menu item text to display",
@@ -47,6 +48,11 @@
       "url" : "/~heines/urology/",
       "hidden" : false
     },
+    "Original Website at /~heines" : {
+      "level" : 1,
+      "url" : "http://localhost/~heines/jessehome.jsp",
+      "hidden" : false
+    },
     "JavaScript Console for iPhone" : {
       "level" : 1,
       "url" : "https://jsconsole.com/?%3Alisten",
@@ -68,7 +74,8 @@
       "hidden" : true
     },
     "Morgan Vickery Template on GitHub" : {
-      "url" : "https://github.com/morganavickery/academic-website-template/tree/main"
+      "url" : "https://github.com/morganavickery/academic-website-template/tree/main",
+      "hidden" : true
     },
     "Semester Project on localhost" : {
       "url" : "/4600/SemesterProject_Code/academic-website-template/",
@@ -76,6 +83,60 @@
     },
     "Semester Project on GitHub" : {
       "url" : "https://jheines.github.io/academic-website-template/"
+    }
+  },
+
+
+
+  "GENTLEMEN SONGSTERS" : {
+    "Website on localhost" : {
+      "level" : 1, 
+      "url" : "http://localhost/GentlemenSongsters-Valera/",
+      "boldface" : true
+    },
+    "Webiste on jesseheines.com" : {
+      "level" : 2, 
+      "url" : "https://gentlemensongsters.org/"
+    },
+    "Activities &nbsp;(on Google Drive)" : {
+      "level" : 1,
+      "url" : "https://docs.google.com/spreadsheets/d/1Ip62cOuJnnc9xT-pTfbKNzysFVOhrSNcE3lCCLkw6L0"
+    },
+    "Learning Media &nbsp;(on Google Drive)" : {
+      "level" : 1,
+      "url" : "https://drive.google.com/drive/folders/0B1v32eTWr2fWMlV3RFBpX21aYlE"
+    },
+    "Secretary &nbsp;(on Google Drive)" : {
+      "level" : 1,
+      "url" : "https://drive.google.com/drive/folders/0B1v32eTWr2fWa3VDR3pQc0FjTms"
+    },
+    "Attendance Record &nbsp;(in Google Sheets)" : {
+      "level" : 2,
+      "url" : "https://docs.google.com/spreadsheets/d/146Eu_QsaiAjgu8IshtUQVKijCMBvCAOpWydS9GTW0xI/edit?usp=sharing"
+    },
+    "Google Voice &nbsp;(<em>then switch accounts</em>)" : {
+      "level" : 2, 
+      "url" : "https://voice.google.com/u/1/messages"
+    },
+    "Google Gmail &nbsp;(<em>then switch accounts</em>)" : {
+      "level" : 2, 
+      "url" : "https://mail.google.com/mail/u/1/#inbox"
+    },
+    "Meeting Minutes &nbsp;(on Google Drive)" : {
+      "level" : 2, 
+      "url" : "https://drive.google.com/drive/folders/1JIpqtZu9EAjg6mrVTtK0PUafFgwkvbyw"
+    },
+    "Performance Request Form &nbsp;(in Google Forms)" : {
+      "level" : 2, 
+      "url" : "https://docs.google.com/forms/d/1z1YsmUljZZXULbX3_jJ6hLO8QhdxhiTqRSc5bjTGd04/edit"
+    },
+    "Treasurer &nbsp;(on Google Drive)" : {
+      "level" : 1, 
+      "url" : "https://drive.google.com/drive/folders/1VmtOyaOtqvuu7uxDweHqca3YOJ-6ImCt"
+    },
+    "Accounting Books &nbsp;(in Google Sheets)" : {
+      "level" : 2, 
+      "url" : "https://docs.google.com/spreadsheets/d/1pkmI6q3ZamejlzTntU6rIvoJFhmPhJG1iChT0ay3EMo/edit#gid=1281312751"
     }
   },
 
@@ -118,51 +179,6 @@
     "Zoom Upcoming Meetings" : {
       "level" : 1, 
       "url" : "https://zoom.us/meeting#/upcoming"
-    }
-  },
-
-
-
-  "GENTLEMEN SONGSTERS" : {
-    "Activities &nbsp;(on Google Drive)" : {
-      "level" : 1,
-      "url" : "https://docs.google.com/spreadsheets/d/1Ip62cOuJnnc9xT-pTfbKNzysFVOhrSNcE3lCCLkw6L0"
-    },
-    "Learning Media &nbsp;(on Google Drive)" : {
-      "level" : 1,
-      "url" : "https://drive.google.com/drive/folders/0B1v32eTWr2fWMlV3RFBpX21aYlE"
-    },
-    "Secretary &nbsp;(on Google Drive)" : {
-      "level" : 1,
-      "url" : "https://drive.google.com/drive/folders/0B1v32eTWr2fWa3VDR3pQc0FjTms"
-    },
-    "Attendance Record &nbsp;(in Google Sheets)" : {
-      "level" : 2,
-      "url" : "https://docs.google.com/spreadsheets/d/146Eu_QsaiAjgu8IshtUQVKijCMBvCAOpWydS9GTW0xI/edit?usp=sharing"
-    },
-    "Google Voice &nbsp;(<em>then switch accounts</em>)" : {
-      "level" : 2, 
-      "url" : "https://voice.google.com/u/1/messages"
-    },
-    "Google Gmail &nbsp;(<em>then switch accounts</em>)" : {
-      "level" : 2, 
-      "url" : "https://mail.google.com/mail/u/1/#inbox"
-    },
-    "Meeting Minutes &nbsp;(on Google Drive)" : {
-      "level" : 2, 
-      "url" : "https://drive.google.com/drive/folders/1JIpqtZu9EAjg6mrVTtK0PUafFgwkvbyw"
-    },
-    "Performance Request Form &nbsp;(in Google Forms)" : {
-      "level" : 2, 
-      "url" : "https://docs.google.com/forms/d/1z1YsmUljZZXULbX3_jJ6hLO8QhdxhiTqRSc5bjTGd04/edit"
-    },
-    "Treasurer &nbsp;(on Google Drive)" : {
-      "level" : 1, 
-      "url" : "https://drive.google.com/drive/folders/1VmtOyaOtqvuu7uxDweHqca3YOJ-6ImCt"
-    },
-    "Accounting Books &nbsp;(in Google Sheets)" : {
-      "level" : 2, 
-      "url" : "https://docs.google.com/spreadsheets/d/1pkmI6q3ZamejlzTntU6rIvoJFhmPhJG1iChT0ay3EMo/edit#gid=1281312751"
     }
   },
 

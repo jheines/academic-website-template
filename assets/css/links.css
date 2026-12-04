@@ -2,6 +2,7 @@
 /* added by Claude, 2026-11-18 16:05 -- Tasks/Tasks_2026-11-18.md Pass #2
    Styling for the group/list markup links.js builds from
    assets/data/JesseLinks.json on links.html. */
+/* updated by JMH, 2026-12-04 15:27 -- to slightly increase level 2 indent */
 
 .links-content {
   max-width: 700px;
@@ -32,7 +33,8 @@
 }
 
 .links-item.links-level-2 {
-  margin-left: 1em;
+  /* 2026-12-04 15:27 updated by JMH */
+  margin-left: 1.5em;
 }
 
 .links-item a {
