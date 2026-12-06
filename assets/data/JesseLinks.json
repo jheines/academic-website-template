@@ -5,6 +5,7 @@
     "updated 2026-11-18" : "original",
     "updated 2026-11-30" : "enabled Convenience links",
     "updated 2026-12-04" : "added to the Songsters items",
+    "updated 2026-12-06" : "small tweaks to link titles and dislay order",
 
     "key at level 1" : "group title to display",
     "key at level 2" : "menu item text to display",
@@ -43,9 +44,9 @@
 
 
   "CONVENIENCE" : {
-    "Data Plot" : {
+    "JavaScript Console for iPhone" : {
       "level" : 1,
-      "url" : "/~heines/urology/",
+      "url" : "https://jsconsole.com/?%3Alisten",
       "hidden" : false
     },
     "Original Website at /~heines" : {
@@ -53,9 +54,9 @@
       "url" : "http://localhost/~heines/jessehome.jsp",
       "hidden" : false
     },
-    "JavaScript Console for iPhone" : {
+    "SVG Data Plot" : {
       "level" : 1,
-      "url" : "https://jsconsole.com/?%3Alisten",
+      "url" : "/~heines/urology/",
       "hidden" : false
     }
   },
@@ -79,7 +80,8 @@
     },
     "Semester Project on localhost" : {
       "url" : "/4600/SemesterProject_Code/academic-website-template/",
-      "boldface" : true
+      "boldface" : true,
+      "hidden" : true
     },
     "Semester Project on GitHub" : {
       "url" : "https://jheines.github.io/academic-website-template/"
@@ -94,7 +96,7 @@
       "url" : "http://localhost/GentlemenSongsters-Valera/",
       "boldface" : true
     },
-    "Webiste on jesseheines.com" : {
+    "Website on jesseheines.com" : {
       "level" : 2, 
       "url" : "https://gentlemensongsters.org/"
     },
