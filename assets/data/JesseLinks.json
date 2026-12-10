@@ -151,6 +151,10 @@
       "level" : 1, 
       "url" : "https://remotedesktop.google.com/access"
     },
+    "JSON Validator" : {
+      "level" : 1, 
+      "url" : "https://jsonlint.com/"
+    },
     "New Website on GitHub" : {
       "url" : "https://jheines.github.io/academic-website-template/",
       "boldface" : true
