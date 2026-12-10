@@ -2,6 +2,7 @@
 # created by Claude Code
 # updated by JMH on November 17, 2026 at 1:45 PM
 # updated by JMH on December 8, 2026 at 11:06 PM
+# updated by JMH on December 9, 2026 at 4:03 PM
 
 
 # Jesse's own drafts -- not part of the deployed site
@@ -23,3 +24,6 @@
 
 # image backup files
 /assets/img/NotUsed
+
+# session exports
+/SessionExports/
