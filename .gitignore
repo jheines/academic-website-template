@@ -4,6 +4,7 @@
 # updated by JMH on December 8, 2026 at 11:06 PM
 # updated by JMH on December 9, 2026 at 4:03 PM
 # updated by JMH on December 9, 2026 at 9:21 PM
+# updated by JMH on December 10, 2026 at 11:29 AM
 
 
 # Jesse's own drafts -- not part of the deployed site
@@ -14,6 +15,9 @@
 
 # UltraEdit backup files
 *.bak
+
+# TakeCommand batch files
+*.btm
 
 # Jesse's local Bootstrap-breakpoint testing utility (assets/ThruTheYears/CLAUDE.md,
 #   Round 7: "we will not include it when we do git commits")
