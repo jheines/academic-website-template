@@ -50,17 +50,6 @@
       "url" : "https://jsconsole.com/?%3Alisten",
       "hidden" : false
     },
-    "Original Website at /~heines" : {
-      "level" : 1,
-      "url" : "http://localhost/~heines/jessehome.jsp",
-      "hidden" : false
-    },
-    "New Website on GitHub" : {
-      "url" : "https://jheines.github.io/academic-website-template/"
-    },
-    "GitHub Home" : {
-      "url" : "https://github.com/"
-    },
     "SVG Data Plot" : {
       "level" : 1,
       "url" : "/~heines/urology/",
@@ -151,6 +140,9 @@
       "level" : 1, 
       "url" : "https://www.dropbox.com/home"
     },
+    "GitHub Home" : {
+      "url" : "https://github.com/"
+    },
     "Google Groups" : {
       "level" : 1, 
       "url" : "https://groups.google.com/my-groups"
@@ -159,9 +151,18 @@
       "level" : 1, 
       "url" : "https://remotedesktop.google.com/access"
     },
+    "New Website on GitHub" : {
+      "url" : "https://jheines.github.io/academic-website-template/",
+      "boldface" : true
+    },
     "Nexar Dashboard" : {
       "level" : 1, 
       "url" : "https://dashboard.getnexar.com/login"
+    },
+    "Original Website at /~heines" : {
+      "level" : 1,
+      "url" : "http://localhost/~heines/jessehome.jsp",
+      "boldface" : true
     },
     "Phillips DreamMapper" : {
       "level" : 1, 
