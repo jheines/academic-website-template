@@ -46,14 +46,19 @@
 
 
   "CONVENIENCE" : {
-    "JavaScript Console for iPhone" : {
+    "JavaScript Console&nbsp; (for iPhone)" : {
       "level" : 1,
       "url" : "https://jsconsole.com/?%3Alisten",
       "hidden" : false
     },
-    "jesseheines.com" : {
+    "Public site on jesseheines.com" : {
       "level" : 1,
       "url" : "https://jesseheines.com",
+      "hidden" : false
+    },
+    "Original site on localhost" : {
+      "level" : 1,
+      "url" : "/~heines/",
       "hidden" : false
     },
     "SVG Data Plot" : {
