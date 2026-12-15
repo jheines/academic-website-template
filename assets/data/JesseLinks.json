@@ -7,7 +7,7 @@
     "updated 2026-12-04" : "added to the Songsters items",
     "updated 2026-12-06" : "small tweaks to link titles and dislay order",
     "updated 2026-12-10" : "rearrangement of options and elimination of COMP-4600 links",
-    "updated 2026-12-14" : "added jesseheines.com and localhost/~heines and Boostrap-Breakpoint-Badge.html",
+    "updated 2026-12-14" : "added jesseheines.com and localhost/~heines and Boostrap-Breakpoint-Badge.html; Claude made the Badge URL relative so it works on every host",
 
     "key at level 1" : "group title to display",
     "key at level 2" : "menu item text to display",
@@ -53,7 +53,7 @@
     },
     "Bootstrap Breakpoints" : {
       "level" : 1,
-      "url" : "/jesse/assets/Bootstrap-Breakpoint-Badge.html",
+      "url" : "assets/Bootstrap-Breakpoint-Badge.html",
       "hidden" : false
     },
     "Public site on jesseheines.com" : {
