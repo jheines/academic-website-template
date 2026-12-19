@@ -9,6 +9,7 @@
     "updated 2026-12-10" : "rearrangement of options and elimination of COMP-4600 links",
     "updated 2026-12-14" : "added jesseheines.com and localhost/~heines and Boostrap-Breakpoint-Badge.html; Claude made the Badge URL relative so it works on every host",
     "updated 2026-12-18" : "fixed URLs for localhost sites",
+    "updated 2026-12-19" : "added my Google calendar",
 
     "key at level 1" : "group title to display",
     "key at level 2" : "menu item text to display",
@@ -57,14 +58,18 @@
       "url" : "assets/Bootstrap-Breakpoint-Badge.html",
       "hidden" : false
     },
-    "Public site on jesseheines.com" : {
+    "Google Calendar" : {
       "level" : 1,
-      "url" : "https://jesseheines.com",
-      "hidden" : false
+      "url" : "https://calendar.google.com"
     },
     "Original site on localhost" : {
       "level" : 1,
       "url" : "/~heines/",
+      "hidden" : false
+    },
+    "Public site on jesseheines.com" : {
+      "level" : 1,
+      "url" : "https://jesseheines.com",
       "hidden" : false
     },
     "SVG Data Plot" : {
