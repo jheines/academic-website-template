@@ -10,6 +10,7 @@
     "updated 2026-12-14" : "added jesseheines.com and localhost/~heines and Boostrap-Breakpoint-Badge.html; Claude made the Badge URL relative so it works on every host",
     "updated 2026-12-18" : "fixed URLs for localhost sites",
     "updated 2026-12-19" : "added my Google calendar",
+    "updated 2026-12-25" : "minor title tweaks",
 
     "key at level 1" : "group title to display",
     "key at level 2" : "menu item text to display",
@@ -72,7 +73,7 @@
       "url" : "https://jesseheines.com",
       "hidden" : false
     },
-    "SVG Data Plot" : {
+    "SVG Chart" : {
       "level" : 1,
       "url" : "/~heines/urology",
       "hidden" : false
