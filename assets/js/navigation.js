@@ -130,7 +130,12 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         setupNavToggle();
         showDevOnlyNavItems(); // added by Claude, 2026-11-14 15:10, renamed 2026-11-17
-        setPhotographsLinkHref(); // added by Claude, 2026-11-14 16:08
+        // setPhotographsLinkHref(); // added by Claude, 2026-11-14 16:08
+        // -- commented out by Claude, 2026-12-25 22:30 -- Tasks/Tasks_2026-12-25.md
+        // Pass #4: the Photography link now points at this site's own
+        // photography.html on every host, so it must NOT be rewritten to
+        // /Pictures/Version2022 on localhost any more. The function itself
+        // (above) is left in place, unused.
         document.dispatchEvent(new Event("navigationLoaded"));
       });
   }

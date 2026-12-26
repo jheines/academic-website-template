@@ -1,0 +1,174 @@
+<!--
+  File: photography.html
+  written by Claude Code, at Jesse M. Heines's request, 2026-12-25 22:05
+  maintained by Jesse M. Heines, jesse@jesseheines.com using Claude Code
+  Copyright (c) 2026 by Jesse M. Heines. All rights reserved. May be freely copied or
+    excerpted for educational purposes with credit to the author and maintainer.
+
+  Tasks/Tasks_2026-12-25.md Pass #4: new "Photography" page -- Jesse's picture index
+  (formerly only /Pictures/Version2022/PictureIndex.php) integrated into this site.
+  Same page skeleton as publications.html/singing.html (hero + section/content-
+  container + #mainbody, reusing publications.css's #mainbody link/caret/button
+  styling), plus its own assets/css/photography.css and assets/js/photography.js.
+
+  The index itself is NOT written here: photography.js fetches it as JSON from
+  assets/php/photography-data.php (which reads Jesse's own
+  PictureIndex_Collections_Jesse.php where it lives) and draws it into #photo-index.
+  The category menu (#photo-menu) is filled in the same way. Everything else on this
+  page -- the instructions, per Pass #3 -- is static text below.
+
+  Per Pass #2/#3: every subcategory (group) starts collapsed behind a caret, like the
+  abstracts on publications.html; collections that aren't in a group are always
+  shown, in data-file order. Arriving with #collN in the URL (the picture viewer's
+  "i" key) opens that collection's group, scrolls to it, and highlights it.
+-->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Photography</title>
+  <meta content="Jesse Heines's picture collections" name="description">
+  <meta content="" name="keywords">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,800;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS Files -->
+  <link href="assets/css/global.css" rel="stylesheet">
+  <link href="assets/css/index.css" rel="stylesheet">
+  <link href="assets/css/navigation.css" rel="stylesheet">
+  <!-- publications.css: shared #mainbody link colors, .expandlink buttons, .toplink
+       icons, and .notop/.nobot helpers; photography.css: this page's own rules -->
+  <link href="assets/css/publications.css" rel="stylesheet">
+  <link href="assets/css/photography.css" rel="stylesheet">
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/typed.js/typed.umd.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Custom JS Files -->
+  <script src="assets/js/global.js" defer></script>
+  <script src="assets/js/index.js" defer></script>
+  <script src="assets/js/index-content.js" defer></script>
+  <script src="assets/js/index-preferences.js" defer></script>
+  <script src="assets/js/navigation.js" defer></script>
+  <script src="assets/js/navigation-content.js" defer></script>
+  <script src="assets/js/photography.js" defer></script>
+</head>
+
+<body class="publications-page">
+  <div id="navigation-include"></div>
+  <main class="main">
+
+    <!-- Photography (secondary hero, same as the other content pages) -->
+    <section id="hero-photography" class="hero secondary">
+      <div class="container">
+        <h1 id="page-title-photography">Photography</h1>
+      </div>
+    </section>
+
+    <section class="photography section">
+      <div class="content-container">
+        <!-- id="mainbody" so publications.css's shared #mainbody rules apply here too;
+             class="index" so Jesse's <span class='omitfromindex'> markup in collection
+             titles is hidden, as on the old index page (see photography.css) -->
+        <div id="mainbody" class="index">
+
+          <!-- category menu: filled in by photography.js from the category names -->
+          <p id="photo-menu"></p>
+
+          <!-- the header lines Jesse kept from PictureIndex.php (Pass #3) -->
+          <p id="photo-updated" class="nobot"></p>
+
+          <p class="nobot photo-intro">Pictures are generally listed in reverse
+            chronological order within categories.</p>
+          <p class="notopbot">If you wish to access picture collections marked
+            <span class="red">(password required)</span>, please
+            <a href="mailto:jesse@jesseheines.com">contact Jesse</a> at
+            <a href="mailto:jesse@jesseheines.com">jesse@jesseheines.com</a>.</p>
+          <!-- <p class="nobot photo-intro">Pictures are best viewed with your browser in full
+            screen mode.</p>
+          <ul class="notop photo-fullscreen"> -->
+          <!-- the two lines above commented out by Claude, 2026-12-26 13:20 --
+               Tasks/Tasks_2026-12-26.md Pass #1: the full-screen instructions are for
+               desktop keyboards only, so Bootstrap's d-none d-sm-block hides them below
+               the sm breakpoint (576px, i.e. phones held upright) -->
+          <p class="nobot photo-intro d-none d-sm-block">Pictures are best viewed with your browser in full
+            screen mode.</p> <!-- added by Claude, 2026-12-26 13:20 -->
+          <ul class="notop photo-fullscreen d-none d-sm-block"> <!-- added by Claude, 2026-12-26 13:20 -->
+            <li>On Windows, press <key>F11</key> to enter full screen mode.&nbsp; Press
+              <key>F11</key> again to exit full screen mode.</li>
+            <li>On Mac OS, press
+              <key>Command</key><key>Control</key><key>F</key> &ndash; or
+              <key>&#8984;</key><key>^</key><key>F</key> on some keyboards &ndash; to enter
+              full screen mode.&nbsp; Press the same keys again to exit full screen mode.</li>
+          </ul>
+
+          <!-- how to open groups, plus Show All / Hide All -- same wording pattern and
+               button styling as publications.html's abstracts -->
+          <h3 class="instructions-note">
+            <em>Please click the &nbsp;<i class="bi bi-caret-right-square-fill"></i>&nbsp;
+              arrow button preceding each group to show or hide its picture collections.</em></h3>
+          <h3>
+            <!-- <a href="#" id="ExpandAll" class="expandlink nowrap">Show All Collections</a> &nbsp;&nbsp;
+            <a href="#" id="CollapseAll" class="expandlink nowrap">Hide All Collections</a> -->
+            <!-- the two buttons above commented out by Claude, 2026-12-26 13:20 --
+                 Tasks/Tasks_2026-12-26.md Pass #1: on a phone (below Bootstrap's sm
+                 breakpoint, 576px) the word "Collections" is hidden, so the buttons
+                 read "Show All" / "Hide All" and fit side by side -->
+            <!-- <a href="#" id="ExpandAll" class="expandlink nowrap">Show All<span class="d-none d-sm-inline"> Collections</span></a> &nbsp;&nbsp;
+            <a href="#" id="CollapseAll" class="expandlink nowrap">Hide All<span class="d-none d-sm-inline"> Collections</span></a> -->
+            <!-- the two buttons above commented out by Claude, 2026-12-26 14:25 --
+                 Tasks/Tasks_2026-12-26.md Pass #3: same wording as publications.html's
+                 buttons -- on a phone the word "All" is hidden instead, so they read
+                 "Show Collections" / "Hide Collections" -->
+            <!-- <a href="#" id="ExpandAll" class="expandlink nowrap">Show <span class="d-none d-sm-inline">All </span>Collections</a> &nbsp;&nbsp; -->
+            <!-- the line above commented out by Claude, 2026-12-26 14:50 -- Tasks/Tasks_2026-12-26.md
+                 Pass #4: the space between the two buttons (both ordinary spaces and both
+                 &nbsp;s) is now inside <span class="expandgap">, so publications.css can
+                 halve it on phones; on wider screens it's unchanged -->
+            <a href="#" id="ExpandAll" class="expandlink nowrap">Show <span class="d-none d-sm-inline">All </span>Collections</a><span class="expandgap"> &nbsp;&nbsp; </span> <!-- added by Claude, 2026-12-26 14:50 -->
+            <a href="#" id="CollapseAll" class="expandlink nowrap">Hide <span class="d-none d-sm-inline">All </span>Collections</a> <!-- added by Claude, 2026-12-26 14:25 -->
+          </h3>
+
+          <!-- the picture index itself, drawn by photography.js; the message below is
+               replaced as soon as the data arrives (or by a fallback if it can't) -->
+          <div id="photo-index" aria-live="polite">
+            <p class="photo-status"><em>Loading picture collections&hellip;</em></p>
+          </div>
+          <noscript>
+            <p>This page needs JavaScript to show the picture index.&nbsp; You can also
+              browse it at
+              <a href="https://jesseheines.com/Pictures/Version2022/PictureIndex.php">jesseheines.com/Pictures</a>.</p>
+          </noscript>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+
+</html>

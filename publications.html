@@ -142,8 +142,20 @@
                added "button" and a real caret-right-square-fill icon after it, so this
                note shows the actual button users need to click, not just describes it. -->
         <h3>
-          <a href="#" id="ExpandAll" class="expandlink nowrap">Show All Abstracts</a>  &nbsp;&nbsp; 
-          <a href="#" id="CollapseAll" class="expandlink nowrap">Hide All Abstracts</a>  
+          <!-- <a href="#" id="ExpandAll" class="expandlink nowrap">Show All Abstracts</a>  &nbsp;&nbsp; 
+          <a href="#" id="CollapseAll" class="expandlink nowrap">Hide All Abstracts</a> -->
+          <!-- the two buttons above commented out by Claude, 2026-12-26 14:05 --
+               Tasks/Tasks_2026-12-26.md Pass #2: like photography.html's Show All /
+               Hide All, the word "All" is hidden on phones (below Bootstrap's sm
+               breakpoint, 576px), so the buttons read "Show Abstracts" / "Hide
+               Abstracts" and fit side by side -->
+          <!-- <a href="#" id="ExpandAll" class="expandlink nowrap">Show <span class="d-none d-sm-inline">All </span>Abstracts</a>  &nbsp;&nbsp; -->
+          <!-- the line above commented out by Claude, 2026-12-26 14:50 -- Tasks/Tasks_2026-12-26.md
+               Pass #4: the space between the two buttons (both ordinary spaces and both
+               &nbsp;s) is now inside <span class="expandgap">, so publications.css can
+               halve it on phones; on wider screens it's unchanged -->
+          <a href="#" id="ExpandAll" class="expandlink nowrap">Show <span class="d-none d-sm-inline">All </span>Abstracts</a><span class="expandgap"> &nbsp;&nbsp; </span> <!-- added by Claude, 2026-12-26 14:50 -->
+          <a href="#" id="CollapseAll" class="expandlink nowrap">Hide <span class="d-none d-sm-inline">All </span>Abstracts</a> <!-- added by Claude, 2026-12-26 14:05 -->
         </h3>
 
         <!-- = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =

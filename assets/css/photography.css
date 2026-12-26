@@ -1,0 +1,278 @@
+/* assets/css/photography.css */
+/* written by Claude Code, at Jesse M. Heines's request, 2026-12-25 22:25
+   Tasks/Tasks_2026-12-25.md Pass #4
+
+   Styles for photography.html's picture index (drawn by assets/js/photography.js).
+   Loaded AFTER publications.css, which already supplies the shared #mainbody
+   rules this page relies on: link color rgb(184, 89, 28), the green
+   .expandlink Show/Hide All buttons, the .toplink "Top" icon, the
+   .instructions-note size, and .notop/.nobot/.notopbot. The caret colors
+   below deliberately match publications.css's abstract carets: green
+   rgb(0, 185, 0) closed, orange rgb(184, 89, 28) open.
+
+   Also defines the few custom tags/classes from Jesse's picture-index markup
+   that this site didn't have yet: <nowrap>, <key>, .red, .nobold, .noital,
+   .bold, and .omitfromindex (ported from /Pictures/Version2022/css/
+   pictures-Version2022.css). */
+
+/* ---------- Jesse's custom picture-index tags and classes ---------- */
+
+/* <nowrap> -- Jesse's own tag to keep a phrase on one line */
+#mainbody nowrap {
+  white-space: nowrap;
+}
+
+/* <key> -- key-cap look for the F11 / Command-Control-F instructions
+   (same rules as pictures-Version2022.css) */
+#mainbody key {
+  padding: 0 0.25em;
+  border: 2px solid black;
+  border-radius: 0.35em;
+  font-weight: bold;
+  margin: 0 0.1em;
+  font-size: 0.85em;
+  font-family: Arial, sans-serif;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+#mainbody .red {
+  color: red;
+}
+
+#mainbody .nobold {
+  font-weight: normal;
+}
+
+#mainbody .noital {
+  font-style: normal;
+}
+
+#mainbody .bold {
+  font-weight: bold;
+}
+
+/* text Jesse marks to appear in the viewer but not in the index */
+#mainbody.index .omitfromindex {
+  display: none;
+}
+
+/* <br class='mobile-only'> appears only on narrow screens (same breakpoint as
+   pictures-Version2022.css); the JSON already turns these into spaces in
+   collection titles, but group headings may still contain them */
+@media (min-width: 981px) {
+  #mainbody .mobile-only {
+    display: none;
+  }
+}
+
+/* ---------- Header area ---------- */
+
+/* category menu, like publications.html's */
+/* commented out by Claude, 2026-12-26 13:20 -- Tasks/Tasks_2026-12-26.md Pass #1:
+   Jesse prefers the tighter spacing of publications.html's menu, which has no
+   rule of its own and so inherits var(--bs-body-line-height) (1.25, set in
+   global.css). Removing this rule gives #photo-menu exactly the same value.
+#photo-menu {
+  line-height: 1.8;
+}
+*/
+
+#photo-updated {
+  margin-top: 1.25em;
+}
+
+#mainbody .photo-intro {
+  margin-top: 0.75em;
+}
+
+/* added by Claude, 2026-12-26 13:20 -- Tasks/Tasks_2026-12-26.md Pass #1: the
+   "Pictures are generally listed" line sits as far below "Collections list
+   updated" as that line sits below the menu (#photo-updated's 1.25em) */
+#mainbody #photo-updated + .photo-intro {
+  margin-top: 1.25em;  /* added by Claude, 2026-12-26 13:20 */
+}
+
+/* added by Claude, 2026-12-26 13:20 -- Pass #1: global.css sets every <span> to
+   font-weight 400, so the " Collections" span inside the Show All / Hide All
+   buttons needs to inherit the buttons' bold explicitly */
+#mainbody .expandlink span {
+  font-weight: inherit;  /* added by Claude, 2026-12-26 13:20 */
+}
+
+/* added by Claude, 2026-12-26 13:35 -- Pass #1: on phones (below Bootstrap's sm
+   breakpoint) the full-screen instructions are hidden, and with them the 1rem
+   bottom margin of their list, so the "Please click" note gets that 1rem back
+   itself -- the same gap it has on a desktop */
+@media (max-width: 575.98px) {
+  #mainbody .instructions-note {
+    margin-top: 1rem;  /* added by Claude, 2026-12-26 13:35 */
+  }
+}
+
+#mainbody .photo-fullscreen li {
+  margin-top: 0.2em;
+}
+
+/* "Loading..." / fallback message */
+#mainbody .photo-status {
+  margin-top: 1.5em;
+}
+
+/* ---------- The index ---------- */
+
+/* category headings: like publications.html's section <h3>s */
+#mainbody h3.photo-category {
+  margin-top: 1.75em;
+  margin-bottom: 0.4em;
+}
+
+/* every list in the index: no bullets or browser indent -- numbers and
+   carets are drawn by the rules below */
+#mainbody .photo-items {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+/* one collection: number in a right-aligned column, title + date beside it,
+   wrapped lines hanging under the title (not under the number) */
+#mainbody .photo-entry {
+  position: relative;
+  padding-left: 2.6em;
+  margin-top: 0.15em;
+}
+
+#mainbody .photo-entry .coll-num {
+  position: absolute;
+  left: 0;
+  width: 2.1em;
+  text-align: right;
+}
+
+/* the collection the visitor came back to (the viewer's "i" key): a yellow
+   flash that settles into a soft tint, so it's still easy to spot after
+   scrolling around */
+#mainbody .photo-entry.coll-target {
+  background-color: rgba(255, 220, 0, 0.22);
+  border-radius: 3px;
+  animation: coll-target-flash 2.5s ease-out;
+}
+
+@keyframes coll-target-flash {
+  0%   { background-color: rgba(255, 220, 0, 0.85); }
+  100% { background-color: rgba(255, 220, 0, 0.22); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #mainbody .photo-entry.coll-target {
+    animation: none;
+  }
+}
+
+/* ---------- Collapsible groups ---------- */
+
+#mainbody .photo-group {
+  margin-top: 0.5em;
+}
+
+/* group heading: body-text size, bold (like publications.html's sub-headings),
+   with room on the left for the caret; the whole heading is clickable */
+#mainbody .group-heading {
+  position: relative;
+  padding-left: 1.4em;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: bold;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+/* the group's name: global.css sets every <span> to font-weight 400, which
+   would override the heading's bold, so the label needs its own rule */
+#mainbody .group-heading .group-label {
+  font-weight: bold;
+}
+
+/* the caret button: a real <button> (keyboard- and screen-reader-friendly),
+   drawn as the same Bootstrap icon publications.html uses */
+#mainbody .group-toggle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  line-height: 1.5;
+  font-size: 1rem;
+  color: rgb(0, 185, 0);
+  cursor: pointer;
+}
+
+#mainbody .group-toggle::before {
+  font-family: "bootstrap-icons" !important;
+  content: "\f232";  /* caret-right-square-fill */
+}
+
+#mainbody .photo-group.open > .group-heading .group-toggle {
+  color: rgb(184, 89, 28);
+}
+
+#mainbody .photo-group.open > .group-heading .group-toggle::before {
+  content: "\f22a";  /* caret-down-square-fill */
+}
+
+/* visible keyboard focus on the caret */
+#mainbody .group-toggle:focus-visible {
+  outline: 2px solid rgb(184, 89, 28);
+  outline-offset: 2px;
+}
+
+/* the "(21)" collection count beside a group's name */
+#mainbody .group-count {
+  font-weight: normal;
+  color: #666;
+}
+
+/* group contents: hidden by default; photography.js slides them open by
+   setting max-height to the measured height (same technique as
+   publications.css's abstracts, same 0.8s timing) */
+#mainbody .group-body {
+  margin-left: 1.4em;  /* lines the numbers up under the group's name */
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.8s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #mainbody .group-body {
+    transition: none;
+  }
+}
+
+/* a little air at the bottom of an open group, inside the sliding box */
+#mainbody .group-body > .photo-items {
+  padding-bottom: 0.4em;
+}
+
+/* ---------- Groups nested inside a group (not collapsible) ---------- */
+
+#mainbody .photo-subgroup {
+  margin-top: 0.4em;
+}
+
+#mainbody .subgroup-heading {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: bold;
+  font-style: italic;
+}
+
+#mainbody .photo-subgroup > .photo-items {
+  margin-left: 1.4em;
+}
+
+/* a note Jesse attached to an entry or group in the data file */
+#mainbody .coll-note {
+  display: block;
+}

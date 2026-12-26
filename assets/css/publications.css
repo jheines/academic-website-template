@@ -135,6 +135,38 @@
 }
 */
 
+/* added by Claude, 2026-12-26 14:05 -- Tasks/Tasks_2026-12-26.md Pass #2:
+   global.css sets every <span> to font-weight 400, so the "All " span inside
+   the Show / Hide Abstracts buttons needs to inherit the buttons' bold */
+#mainbody .expandlink span {
+  font-weight: inherit;  /* added by Claude, 2026-12-26 14:05 */
+}
+
+/* added by Claude, 2026-12-26 14:50 -- Tasks/Tasks_2026-12-26.md Pass #4:
+   on phones (below Bootstrap's sm breakpoint, 576px) the two Show / Hide
+   buttons get a little tighter so they fit side by side even on 360px-wide
+   Android phones: the space between them is halved (spaces scale with font
+   size, so 50% font size = half the gap) and each button's left and right
+   padding drops from 0.75em to 0.5em. Shared by publications.html and
+   photography.html (which also loads this file), so both pages match. */
+/* global.css gives every <span> its own font family and weight, which made
+   the spaces in .expandgap ~3px wider than the plain spaces they replaced;
+   inheriting the <h3>'s font keeps the desktop gap exactly as it was */
+#mainbody .expandgap {
+  font-family: inherit;  /* added by Claude, 2026-12-26 15:00 */
+  font-weight: inherit;  /* added by Claude, 2026-12-26 15:00 */
+}
+@media (max-width: 575.98px) {
+  #mainbody .expandgap {
+    font-size: 50%;  /* added by Claude, 2026-12-26 14:50 */
+  }
+  #mainbody .expandlink,
+  #mainbody a.expandlink {
+    padding-left: 0.5em;   /* added by Claude, 2026-12-26 14:50 */
+    padding-right: 0.5em;  /* added by Claude, 2026-12-26 14:50 */
+  }
+}
+
 #mainbody ul.bulleted li {
   list-style-type: disc;
 }

@@ -11,6 +11,7 @@
     "updated 2026-12-18" : "fixed URLs for localhost sites",
     "updated 2026-12-19" : "added my Google calendar",
     "updated 2026-12-25" : "minor title tweaks",
+    "updated 2026-12-26" : "moved Bootstrap Breakpoints to Utilities section",
 
     "key at level 1" : "group title to display",
     "key at level 2" : "menu item text to display",
@@ -52,11 +53,6 @@
     "JavaScript Console&nbsp; (<em>for iPhone</em>)" : {
       "level" : 1,
       "url" : "https://jsconsole.com/?%3Alisten",
-      "hidden" : false
-    },
-    "Bootstrap Breakpoints" : {
-      "level" : 1,
-      "url" : "assets/Bootstrap-Breakpoint-Badge.html",
       "hidden" : false
     },
     "Google Calendar" : {
@@ -326,6 +322,11 @@
 
 
   "UTILITIES AND SESSION DETAILS" : {
+    "Bootstrap Breakpoints" : {
+      "level" : 1,
+      "url" : "assets/Bootstrap-Breakpoint-Badge.html",
+      "hidden" : false
+    },
     "JavaScript and JSP Test Values" : {
       "level" : 1, 
       "url" : "/~heines/tests/JSP/j1.jsp"
