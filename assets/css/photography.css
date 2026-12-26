@@ -276,3 +276,88 @@
 #mainbody .coll-note {
   display: block;
 }
+
+/* ---------- Password dialog (added by Claude, 2026-12-26 16:05 --
+   Tasks/Tasks_2026-12-26.md Pass #8) ----------
+   photography.html's <dialog id="pwd-dialog">, opened by photography.js for
+   collections marked (password required). The browser centers a modal
+   <dialog> and dims the page behind it (::backdrop). */
+
+/* a password-required title: same link color as every other title, plus the
+   pointer cursor the old index's .TitleWithPassword had */
+#mainbody a.pwd-link {
+  cursor: pointer;  /* added by Claude, 2026-12-26 16:05 */
+}
+
+#pwd-dialog {
+  width: calc(100% - 2rem);  /* nearly full width on a phone ... -- added by Claude, 2026-12-26 16:05 */
+  max-width: 30rem;          /* ... but no wider than this on a desktop -- added by Claude, 2026-12-26 16:05 */
+  padding: 1.25rem 1.5rem 0.5rem;  /* added by Claude, 2026-12-26 16:05 */
+  border: 0;                 /* added by Claude, 2026-12-26 16:05 */
+  border-top: 6px solid rgb(184, 89, 28);  /* the site's orange accent -- added by Claude, 2026-12-26 16:05 */
+  border-radius: 6px;        /* added by Claude, 2026-12-26 16:05 */
+  box-shadow: 0 0.5rem 2rem rgba(0, 0, 0, 0.35);  /* added by Claude, 2026-12-26 16:05 */
+}
+
+#pwd-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.45);  /* added by Claude, 2026-12-26 16:05 */
+}
+
+#mainbody #pwd-dialog h3 {
+  margin-top: 0;             /* added by Claude, 2026-12-26 16:05 */
+  margin-bottom: 0.75rem;    /* added by Claude, 2026-12-26 16:05 */
+}
+
+#mainbody #pwd-dialog p {
+  margin-bottom: 0.75rem;    /* added by Claude, 2026-12-26 16:05 */
+}
+
+/* the password field: 1rem (16px) text, which also stops an iPhone from
+   zooming the page when the field is tapped */
+#pwd-input {
+  width: 100%;               /* added by Claude, 2026-12-26 16:05 */
+  max-width: 18rem;          /* added by Claude, 2026-12-26 16:05 */
+  margin-top: 0.25rem;       /* added by Claude, 2026-12-26 16:05 */
+  padding: 0.3rem 0.5rem;    /* added by Claude, 2026-12-26 16:05 */
+  font-size: 1rem;           /* added by Claude, 2026-12-26 16:05 */
+  border: 1px solid #999;    /* added by Claude, 2026-12-26 16:05 */
+  border-radius: 3px;        /* added by Claude, 2026-12-26 16:05 */
+}
+
+#pwd-input:focus-visible {
+  outline: 2px solid rgb(184, 89, 28);  /* added by Claude, 2026-12-26 16:05 */
+  outline-offset: 1px;       /* added by Claude, 2026-12-26 16:05 */
+}
+
+#mainbody .pwd-field label {
+  display: block;            /* "Password:" above the field -- added by Claude, 2026-12-26 16:05 */
+}
+
+#mainbody .pwd-show label {
+  cursor: pointer;           /* added by Claude, 2026-12-26 16:05 */
+}
+
+/* Submit and Cancel: publications.css's green .expandlink look, adapted for
+   real <button>s (which have their own border and cursor by default) */
+#mainbody #pwd-dialog button.expandlink {
+  border: 0;                 /* added by Claude, 2026-12-26 16:05 */
+  padding: 0.25rem 1rem;     /* added by Claude, 2026-12-26 16:05 */
+  margin-right: 0.5rem;      /* added by Claude, 2026-12-26 16:05 */
+  cursor: pointer;           /* added by Claude, 2026-12-26 16:05 */
+}
+
+/* Cancel in gray, so Submit is clearly the main button */
+#mainbody #pwd-dialog button.pwd-cancel {
+  background-color: #6c757d; /* added by Claude, 2026-12-26 16:05 */
+}
+
+/* while the server checks the password */
+#mainbody #pwd-dialog button.expandlink:disabled {
+  opacity: 0.6;              /* added by Claude, 2026-12-26 16:05 */
+  cursor: wait;              /* added by Claude, 2026-12-26 16:05 */
+}
+
+#mainbody #pwd-dialog button.expandlink:focus-visible {
+  outline: 2px solid rgb(184, 89, 28);  /* added by Claude, 2026-12-26 16:05 */
+  outline-offset: 2px;       /* added by Claude, 2026-12-26 16:05 */
+}

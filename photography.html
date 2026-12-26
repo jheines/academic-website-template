@@ -164,6 +164,35 @@
               <a href="https://jesseheines.com/Pictures/Version2022/PictureIndex.php">jesseheines.com/Pictures</a>.</p>
           </noscript>
 
+          <!-- added by Claude, 2026-12-26 15:55 -- Tasks/Tasks_2026-12-26.md Pass #8:
+               the password dialog for collections marked (password required), replacing
+               the old index's jQuery UI dialog. It's a native <dialog>, opened as a modal
+               by photography.js, which fills in the collection's title and sends the
+               password to assets/php/photography-data.php to be checked. Inside
+               #mainbody so publications.css's .expandlink button style applies.
+               The hidden "username" field holds the collection's key, so a browser's
+               password manager can remember a different password for each collection
+               (the old dialog had a username field for the same reason). -->
+          <dialog id="pwd-dialog" aria-labelledby="pwd-dialog-title"> <!-- added by Claude, 2026-12-26 15:55 -->
+            <form id="pwd-form" novalidate> <!-- added by Claude, 2026-12-26 15:55 -->
+              <h3 id="pwd-dialog-title">Password Required</h3> <!-- added by Claude, 2026-12-26 15:55 -->
+              <p>Please enter the password to view the
+                &ldquo;<strong id="pwd-coll-title"></strong>&rdquo; collection.</p> <!-- added by Claude, 2026-12-26 15:55 -->
+              <p>If you do not know the password, please
+                <a href="mailto:jesse@jesseheines.com">contact Jesse</a>.</p> <!-- added by Claude, 2026-12-26 15:55 -->
+              <input type="text" id="pwd-username" name="username" autocomplete="username" hidden> <!-- added by Claude, 2026-12-26 15:55 -->
+              <p class="pwd-field"><label for="pwd-input">Password:</label>
+                <input type="password" id="pwd-input" name="password"
+                  autocomplete="current-password" spellcheck="false"></p> <!-- added by Claude, 2026-12-26 15:55 -->
+              <p class="pwd-show"><label><input type="checkbox" id="pwd-show"> Show password</label></p> <!-- added by Claude, 2026-12-26 15:55 -->
+              <p id="pwd-message" class="red" role="alert" hidden></p> <!-- added by Claude, 2026-12-26 15:55 -->
+              <p class="pwd-buttons">
+                <button type="submit" id="pwd-submit" class="expandlink">Submit</button> <!-- added by Claude, 2026-12-26 15:55 -->
+                <button type="button" id="pwd-cancel" class="expandlink pwd-cancel">Cancel</button> <!-- added by Claude, 2026-12-26 15:55 -->
+              </p>
+            </form> <!-- added by Claude, 2026-12-26 15:55 -->
+          </dialog> <!-- added by Claude, 2026-12-26 15:55 -->
+
         </div>
       </div>
     </section>

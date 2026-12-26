@@ -26,6 +26,12 @@
       #Day%20Trips).
    4. A fallback message, with a link to the old index, if the data can't be
       loaded (e.g. on a host without PHP).
+   5. (added by Claude, 2026-12-26 16:00 -- Tasks/Tasks_2026-12-26.md Pass #8)
+      The password dialog: clicking a "(password required)" collection opens
+      photography.html's <dialog id="pwd-dialog">; Submit POSTs the collection's
+      key and the password to photography-data.php, which checks it on the
+      server and, only if it's right, replies with the viewer address. A wrong
+      password shows a red message inside the dialog, which stays open.
 
    Viewer links: the JSON gives each collection's PictureViewer.php URL minus
    its "&indexpage=" part; it's appended here as THIS page's own path plus
@@ -41,7 +47,9 @@
 
   // the old index, for password-required entries (its password dialog still
   // lives there -- Pass #3, question 2) and for the fallback message
-  var OLD_INDEX_PATH = '/Pictures/Version2022/PictureIndex.php';
+  // var OLD_INDEX_PATH = '/Pictures/Version2022/PictureIndex.php';
+  //   (commented out by Claude, 2026-12-26 16:00 -- Pass #8: password entries now
+  //   use this page's own password dialog; only the fallback URL below is still used)
   var OLD_INDEX_FALLBACK_URL = 'https://jesseheines.com/Pictures/Version2022/PictureIndex.php';
 
   var indexEl = document.getElementById('photo-index');
@@ -115,7 +123,16 @@
     if (item.password) {
       // link to the same collection on the old index, where its password dialog is
       var pw = el('a');
-      pw.setAttribute('href', OLD_INDEX_PATH + '#coll' + item.n);
+      // pw.setAttribute('href', OLD_INDEX_PATH + '#coll' + item.n);
+      //   (commented out by Claude, 2026-12-26 16:00 -- Pass #8: the link now opens
+      //   this page's password dialog instead; its href is just this entry's own
+      //   anchor, so it does nothing harmful if opened in a new tab)
+      pw.setAttribute('href', '#coll' + item.n);  // added by Claude, 2026-12-26 16:00
+      pw.className = 'pwd-link';                  // added by Claude, 2026-12-26 16:00
+      pw.addEventListener('click', function (evt) {  // added by Claude, 2026-12-26 16:00
+        evt.preventDefault();                        // added by Claude, 2026-12-26 16:00
+        openPasswordDialog(item);                    // added by Claude, 2026-12-26 16:00
+      });                                            // added by Claude, 2026-12-26 16:00
       pw.innerHTML = item.title;
       text.appendChild(pw);
     } else if (item.viewer) {
@@ -394,6 +411,104 @@
   }
 
   window.addEventListener('hashchange', goToHash);
+
+  // -------------------------------------------------------------------------
+  // 5. The password dialog (added by Claude, 2026-12-26 16:00 --
+  //    Tasks/Tasks_2026-12-26.md Pass #8)
+  // -------------------------------------------------------------------------
+  var pwdDialog = document.getElementById('pwd-dialog');        // added by Claude, 2026-12-26 16:00
+  var pwdForm = document.getElementById('pwd-form');            // added by Claude, 2026-12-26 16:00
+  var pwdInput = document.getElementById('pwd-input');          // added by Claude, 2026-12-26 16:00
+  var pwdShow = document.getElementById('pwd-show');            // added by Claude, 2026-12-26 16:00
+  var pwdMessage = document.getElementById('pwd-message');      // added by Claude, 2026-12-26 16:00
+  var pwdSubmit = document.getElementById('pwd-submit');        // added by Claude, 2026-12-26 16:00
+  var pwdItem = null;  // the collection the dialog is open for -- added by Claude, 2026-12-26 16:00
+
+  // showPasswordMessage: the red line inside the dialog (empty text hides it)
+  function showPasswordMessage(text) {                          // added by Claude, 2026-12-26 16:00
+    pwdMessage.textContent = text;                              // added by Claude, 2026-12-26 16:00
+    pwdMessage.hidden = !text;                                  // added by Claude, 2026-12-26 16:00
+  }                                                             // added by Claude, 2026-12-26 16:00
+
+  // setPasswordBusy: while the server is checking, Submit is disabled and says so
+  function setPasswordBusy(busy) {                              // added by Claude, 2026-12-26 16:00
+    pwdSubmit.disabled = busy;                                  // added by Claude, 2026-12-26 16:00
+    pwdSubmit.textContent = busy ? 'Checking\u2026' : 'Submit';  // added by Claude, 2026-12-26 16:00
+  }                                                             // added by Claude, 2026-12-26 16:00
+
+  // openPasswordDialog: opens the dialog, fresh, for one collection
+  function openPasswordDialog(item) {                           // added by Claude, 2026-12-26 16:00
+    if (!pwdDialog || typeof pwdDialog.showModal !== 'function') {  // added by Claude, 2026-12-26 16:00
+      // a very old browser without <dialog>: let the old index handle it
+      window.location.href = OLD_INDEX_FALLBACK_URL + '#coll' + item.n;  // added by Claude, 2026-12-26 16:00
+      return;                                                   // added by Claude, 2026-12-26 16:00
+    }                                                           // added by Claude, 2026-12-26 16:00
+    pwdItem = item;                                             // added by Claude, 2026-12-26 16:00
+    document.getElementById('pwd-coll-title').innerHTML = item.title;  // Jesse's own HTML -- added by Claude, 2026-12-26 16:00
+    document.getElementById('pwd-username').value = item.key;   // added by Claude, 2026-12-26 16:00
+    pwdInput.value = '';                                        // added by Claude, 2026-12-26 16:00
+    pwdInput.type = 'password';                                 // added by Claude, 2026-12-26 16:00
+    pwdShow.checked = false;                                    // added by Claude, 2026-12-26 16:00
+    showPasswordMessage('');                                    // added by Claude, 2026-12-26 16:00
+    setPasswordBusy(false);                                     // added by Claude, 2026-12-26 16:00
+    pwdDialog.showModal();                                      // added by Claude, 2026-12-26 16:00
+    pwdInput.focus();                                           // added by Claude, 2026-12-26 16:00
+  }                                                             // added by Claude, 2026-12-26 16:00
+
+  if (pwdDialog) {                                              // added by Claude, 2026-12-26 16:00
+    // "Show password" switches the field between dots and plain text
+    pwdShow.addEventListener('change', function () {            // added by Claude, 2026-12-26 16:00
+      pwdInput.type = pwdShow.checked ? 'text' : 'password';    // added by Claude, 2026-12-26 16:00
+    });                                                         // added by Claude, 2026-12-26 16:00
+
+    // Cancel closes the dialog (Esc does too -- that's built into <dialog>)
+    document.getElementById('pwd-cancel').addEventListener('click', function () {  // added by Claude, 2026-12-26 16:00
+      pwdDialog.close();                                        // added by Claude, 2026-12-26 16:00
+    });                                                         // added by Claude, 2026-12-26 16:00
+
+    // Submit (the button, or Enter in the field): ask the server
+    pwdForm.addEventListener('submit', function (evt) {         // added by Claude, 2026-12-26 16:00
+      evt.preventDefault();                                     // added by Claude, 2026-12-26 16:00
+      if (!pwdItem || pwdSubmit.disabled) return;               // added by Claude, 2026-12-26 16:00
+      if (pwdInput.value === '') {                              // added by Claude, 2026-12-26 16:00
+        showPasswordMessage('Please enter the password.');      // added by Claude, 2026-12-26 16:00
+        pwdInput.focus();                                       // added by Claude, 2026-12-26 16:00
+        return;                                                 // added by Claude, 2026-12-26 16:00
+      }                                                         // added by Claude, 2026-12-26 16:00
+      var item = pwdItem;                                       // added by Claude, 2026-12-26 16:00
+      showPasswordMessage('');                                  // added by Claude, 2026-12-26 16:00
+      setPasswordBusy(true);                                    // added by Claude, 2026-12-26 16:00
+      fetch(DATA_URL, {                                         // added by Claude, 2026-12-26 16:00
+        method: 'POST',                                         // added by Claude, 2026-12-26 16:00
+        body: new URLSearchParams({ key: item.key, password: pwdInput.value }),  // added by Claude, 2026-12-26 16:00
+        cache: 'no-store'                                       // added by Claude, 2026-12-26 16:00
+      })                                                        // added by Claude, 2026-12-26 16:00
+        .then(function (response) {                             // added by Claude, 2026-12-26 16:00
+          if (!response.ok) throw new Error('HTTP ' + response.status);  // added by Claude, 2026-12-26 16:00
+          return response.json();                               // added by Claude, 2026-12-26 16:00
+        })                                                      // added by Claude, 2026-12-26 16:00
+        .then(function (reply) {                                // added by Claude, 2026-12-26 16:00
+          if (reply && reply.ok && reply.valid && reply.viewer) {  // added by Claude, 2026-12-26 16:00
+            // right password: on to the viewer, whose "i" key comes back to
+            // this collection on this page (same &indexpage= as other links)
+            window.location.assign(reply.viewer + '&indexpage=' +  // added by Claude, 2026-12-26 16:00
+              window.location.pathname + '%23coll' + item.n);   // added by Claude, 2026-12-26 16:00
+          } else if (reply && reply.ok) {                       // added by Claude, 2026-12-26 16:00
+            setPasswordBusy(false);                             // added by Claude, 2026-12-26 16:00
+            showPasswordMessage('Invalid password.\u00a0 Please try again or contact Jesse.');  // added by Claude, 2026-12-26 16:00
+            pwdInput.select();                                  // added by Claude, 2026-12-26 16:00
+          } else {                                              // added by Claude, 2026-12-26 16:00
+            throw new Error(reply && reply.error ? reply.error : 'bad reply');  // added by Claude, 2026-12-26 16:00
+          }                                                     // added by Claude, 2026-12-26 16:00
+        })                                                      // added by Claude, 2026-12-26 16:00
+        .catch(function (err) {                                 // added by Claude, 2026-12-26 16:00
+          console.error('photography.js: password check failed --', err);  // added by Claude, 2026-12-26 16:00
+          setPasswordBusy(false);                               // added by Claude, 2026-12-26 16:00
+          showPasswordMessage('Sorry \u2013 the password couldn\u2019t be checked right now.\u00a0 ' +  // added by Claude, 2026-12-26 16:00
+            'Please try again later or contact Jesse.');        // added by Claude, 2026-12-26 16:00
+        });                                                     // added by Claude, 2026-12-26 16:00
+    });                                                         // added by Claude, 2026-12-26 16:00
+  }                                                             // added by Claude, 2026-12-26 16:00
 
   // -------------------------------------------------------------------------
   // 4. Load the data and draw the page
