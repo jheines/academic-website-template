@@ -150,6 +150,15 @@
   text-align: right;
 }
 
+/* added by Claude, 2026-12-26 19:30 -- Tasks/Tasks_2026-12-26.md Pass #10: a
+   [link] entry (bullet instead of a number, e.g. under collections 96 and 182)
+   sits 1.5em farther right -- bullet and text together -- so it reads as
+   belonging to the collection above it */
+/* updated by JMH, 2026-12-26 19:48 -- changed 1.5em to 2em */
+#mainbody .photo-entry.photo-link {
+  margin-left: 2em;  /* added by Claude, 2026-12-26 19:30 */
+}
+
 /* the collection the visitor came back to (the viewer's "i" key): a yellow
    flash that settles into a soft tint, so it's still easy to spot after
    scrolling around */
