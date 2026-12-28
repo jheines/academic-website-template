@@ -12,6 +12,7 @@
     "updated 2026-12-19" : "added my Google calendar",
     "updated 2026-12-25" : "minor title tweaks",
     "updated 2026-12-26" : "moved Bootstrap Breakpoints to Utilities section",
+    "updated 2026-12-28" : "added link to https://favicon.io/favicon-generator/",
 
     "key at level 1" : "group title to display",
     "key at level 2" : "menu item text to display",
@@ -326,6 +327,10 @@
       "level" : 1,
       "url" : "assets/Bootstrap-Breakpoint-Badge.html",
       "hidden" : false
+    },
+    "ICO File Generator" : {
+      "level" : 1, 
+      "url" : "https://favicon.io/favicon-generator/"
     },
     "JavaScript and JSP Test Values" : {
       "level" : 1, 
