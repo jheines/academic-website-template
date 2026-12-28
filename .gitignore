@@ -7,6 +7,7 @@
 # updated by JMH on December 10, 2026 at 11:29 AM
 # updated by JMH on December 14, 2026 at 10:46 PM to not exclude 
 #   /assets/Bootstrap-Breakpoint-Badge.html
+# updated by JMH on December 28, 2026 at 3:36 PM to exclude Favicon folder
 
 # Jesse's own drafts -- not part of the deployed site
 /assets/data/JesseDrafts/
@@ -30,6 +31,11 @@
 
 # image backup files
 /assets/img/NotUsed
+
+# favorite icon files not to track
+/favicon/about-favicon.txt
+/favicon/favicon.ico
+/favicon/favicon_io.zip
 
 # session exports
 /SessionExports/
